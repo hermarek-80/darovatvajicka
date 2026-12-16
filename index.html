@@ -62,10 +62,8 @@ a{color:inherit}
 <style>
 .hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3a2a23}
 .hero img.bg{position:absolute;left:0;right:0;bottom:0;top:64px;width:100%;height:calc(100% - 64px);object-fit:cover;object-position:62% 0%;transition:opacity 1.6s ease}
-.hero img.bg2{opacity:0;object-position:68% 30%}
-.hero.alt img.bg2{opacity:1}
-@media(min-width:1700px){.hero img.bg:not(.bg2){object-position:62% 16%}}
-@media(min-width:2200px){.hero img.bg:not(.bg2){object-position:60% 22%}}
+@media(min-width:1700px){.hero img.bg{object-position:62% 16%}}
+@media(min-width:2200px){.hero img.bg{object-position:60% 22%}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(52,34,27,.86) 0%,rgba(52,34,27,.7) 30%,rgba(52,34,27,.35) 55%,rgba(52,34,27,0) 75%),linear-gradient(0deg,rgba(52,34,27,.5),rgba(52,34,27,0) 40%)}
 .hero .lead{text-shadow:0 1px 12px rgba(40,25,20,.45)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:72px}
@@ -80,11 +78,10 @@ a{color:inherit}
 .chip{position:absolute;right:24px;bottom:72px;min-width:280px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 26px;max-width:260px}
 .chip b{display:block;white-space:nowrap;font-size:34px;font-weight:500;line-height:1.05}
 .chip small{font-size:14px;opacity:.9}
-@media(max-width:820px){.hero img.bg{object-position:74% 0%}.hero img.bg2{object-position:72% 20%}.hero::before{background:linear-gradient(90deg,rgba(52,34,27,.75) 0%,rgba(52,34,27,.35) 70%,rgba(52,34,27,.15) 100%),linear-gradient(0deg,rgba(52,34,27,.85) 0%,rgba(52,34,27,.35) 60%,rgba(52,34,27,.1) 100%)}.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
+@media(max-width:820px){.hero img.bg{object-position:74% 0%}.hero::before{background:linear-gradient(90deg,rgba(52,34,27,.75) 0%,rgba(52,34,27,.35) 70%,rgba(52,34,27,.15) 100%),linear-gradient(0deg,rgba(52,34,27,.85) 0%,rgba(52,34,27,.35) 60%,rgba(52,34,27,.1) 100%)}.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
 </style>
 <section class="hero" id="top">
   <img class="bg" src="assets/img/hero2-1200.webp" srcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" sizes="100vw" fetchpriority="high" alt="Žena v hořčicovém svetru se v podzimním parku tiskne ke stromu">
-  <img class="bg bg2" data-src="assets/img/hero-1200.webp" data-srcset="assets/img/hero-m.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-2000.webp 2000w" sizes="100vw" alt="Usměvavá mladá žena v podzimním parku" aria-hidden="true">
   <div class="wrap">
     <h1 class="pills" aria-label="Darujte vajíčko a splňte sen o rodině"><span>Darujte</span><span>vajíčko</span><span>a splňte sen</span></h1>
     <p class="lead">Pro některé páry je darované vajíčko jedinou cestou k vlastnímu miminku. Vy můžete být ta, díky které se jejich příběh začne psát.</p>
@@ -557,13 +554,6 @@ if(facts.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();runCount()}},{threshold:.3});io.observe(document.querySelector('.facts'))}else runCount();
 }
 
-const hero=document.getElementById('top'),b2=hero.querySelector('.bg2');
-if(b2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const start=()=>{b2.srcset=b2.dataset.srcset;b2.src=b2.dataset.src;
-    const go=()=>setInterval(()=>hero.classList.toggle('alt'),5000);
-    b2.complete&&b2.naturalWidth?go():b2.addEventListener('load',go,{once:true})};
-  document.readyState==='complete'?start():window.addEventListener('load',start,{once:true});
-}
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
