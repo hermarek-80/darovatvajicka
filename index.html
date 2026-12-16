@@ -64,6 +64,8 @@ a{color:inherit}
 .hero img.bg{position:absolute;left:0;right:0;bottom:0;top:64px;width:100%;height:calc(100% - 64px);object-fit:cover;object-position:62% 0%;transition:opacity 1.6s ease}
 .hero img.bg2{opacity:0;object-position:68% 30%}
 .hero.alt img.bg2{opacity:1}
+@media(min-width:1700px){.hero img.bg:not(.bg2){object-position:62% 16%}}
+@media(min-width:2200px){.hero img.bg:not(.bg2){object-position:60% 22%}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(52,34,27,.86) 0%,rgba(52,34,27,.7) 30%,rgba(52,34,27,.35) 55%,rgba(52,34,27,0) 75%),linear-gradient(0deg,rgba(52,34,27,.5),rgba(52,34,27,0) 40%)}
 .hero .lead{text-shadow:0 1px 12px rgba(40,25,20,.45)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:72px}
