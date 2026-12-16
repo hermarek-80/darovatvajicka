@@ -159,11 +159,12 @@ a{color:inherit}
 .fields input{height:54px;border-radius:18px;border:2px solid #dccfc2;background:#fff;padding:0 16px;font:500 18px Fav,sans-serif;color:var(--ink)}
 .fields input:focus{border-color:var(--rose);outline:none}
 .result{border-radius:24px;padding:22px 24px;background:var(--blush);color:var(--brown);min-height:110px;transition:background .3s}
-.result b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
+.result>b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
 .result p{margin:0;font-size:15px}
 .result.ok{background:#e4ecdf}.result.no{background:#f6dcd6}
-.bmi{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:14px;color:#6a5146}
-.bmi strong{font-size:22px;font-weight:500;color:var(--brown)}
+.bmi{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:14px;color:#8a7266}
+.bmi strong{font-size:24px;font-weight:500;color:var(--rose)}
+.result .go{display:flex;width:max-content;margin-top:16px;min-height:46px;font-size:15px}
 .tester .note{font-size:13px;color:#8a7266;margin:16px 0 0}
 @media(max-width:900px){.can{padding:80px 0}.can .wrap{grid-template-columns:1fr;gap:40px}.tester{padding:28px 22px}}
 @media(max-width:480px){.fields{grid-template-columns:1fr}}
@@ -576,9 +577,9 @@ const check=()=>{
   if(a&&(a<18||a>33))issues.push(a<18?'Dárkyní se můžete stát od 18 let.':'Horní věková hranice pro dárkyně je 33 let.');
   if(bmi&&bmi>30)issues.push('BMI nad 30 je mimo podmínky programu.');
   const b=bmi?`<div class="bmi">Vaše BMI <strong>${bmi.toFixed(1).replace('.',',')}</strong></div>`:'';
-  if(issues.length){res.className='result no';res.innerHTML=`<b>Tentokrát to bohužel nevychází</b><p>${issues.join(' ')}</p>${b}`}
-  else if(a&&bmi){res.className='result ok';res.innerHTML=`<b>Základní podmínky splňujete</b><p>Skvělé! Další krok je <a href="#prihlaska" style="color:inherit;font-weight:500">krátký formulář</a> – koordinátorka se vám ozve.</p><a href="#prihlaska" class="btn cta" style="margin-top:14px;min-height:46px;font-size:15px">Vyplnit přihlášku</a>${b}`}
-  else{res.className='result';res.innerHTML=`<b>Zatím to vypadá dobře</b><p>Doplňte zbývající údaje.</p>${b}`}
+  if(issues.length){res.className='result no';res.innerHTML=`<b>Tentokrát to bohužel nevychází</b>${b}<p>${issues.join(' ')}</p>`}
+  else if(a&&bmi){res.className='result ok';res.innerHTML=`<b>Základní podmínky splňujete</b>${b}<p>Skvělé! Další krok je <a href="#prihlaska" style="color:inherit;font-weight:500">krátký formulář</a> – koordinátorka se vám ozve.</p><a href="#prihlaska" class="btn cta go">Vyplnit přihlášku</a>`}
+  else{res.className='result';res.innerHTML=`<b>Zatím to vypadá dobře</b>${b}<p>Doplňte zbývající údaje.</p>`}
 };
 ['age','h','w'].forEach(i=>$(i).addEventListener('input',check));
 
