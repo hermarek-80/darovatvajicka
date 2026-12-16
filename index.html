@@ -117,6 +117,8 @@ a{color:inherit}
 .story h2{color:var(--brown);margin-bottom:24px}
 .story blockquote{margin:0 0 24px;font:italic 400 clamp(26px,2.6vw,34px)/1.25 Inst,Georgia,serif;color:var(--rose-d)}
 .story p{color:#6a5146}
+.story p.their{border-left:3px solid var(--rose);padding-left:18px;color:var(--brown)}
+.story p.their+p.their{margin-top:-1em;padding-top:1em}
 .story .who{display:inline-block;border:2px solid var(--rose);color:var(--rose-d);border-radius:var(--pill);padding:8px 18px;font-weight:500;font-size:15px;margin-top:6px}
 @media(max-width:900px){.story{padding:80px 0}.story .wrap{grid-template-columns:1fr;gap:40px}}
 </style>
@@ -126,7 +128,9 @@ a{color:inherit}
     <div>
       <h2>Za každým darem je příběh</h2>
       <blockquote>Sedm let čekání. Dnes mají dceru – díky ženě, kterou nikdy nepoznají.</blockquote>
-      <p>Radka a Honza čekali na dítě dlouhých sedm let. Když genetické vyšetření ukázalo, že Radka je přenašečkou závažného onemocnění, zvolili léčbu s darovaným vajíčkem. Dnes mají dceru a v mrazáku čeká embryo pro sourozence.</p>
+      <p>Radka a Honza čekali na dítě dlouhých sedm let. Genetické vyšetření pak ukázalo, že Radka je přenašečkou závažného onemocnění.</p>
+      <p class="their">„Abychom se vyhnuli dalšímu možnému riziku, navštívili jsme kliniku asistované reprodukce ve Zlíně a podstoupili umělé oplodnění s použitím darovaných vajíček od anonymní dárkyně. Tato léčba byla úspěšná a za několik měsíců se nám narodila krásná holčička, které jsme dali jméno Nelinka.</p>
+      <p class="their">Ještě jedno embryo máme na klinice uschované, toho chceme co nejdříve využít a v brzké době se chystáme pořídit dalšího potomka.“</p>
       <span class="who">Radka (34) a Honza (36), pacienti IVF Zlín</span>
     </div>
   </div>
