@@ -443,7 +443,7 @@ a{color:inherit}
       <input class="hp" type="text" name="nevyplnuj2" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="agree"><input type="checkbox" name="souhlas" required><span>Beru na vědomí <a href="#gdpr" data-gdpr>zpracování osobních údajů</a> za účelem zařazení do dárcovského programu a kontaktování koordinátorkou.</span></label>
       <p class="err" id="err">Vyplňte prosím všechna povinná pole označená hvězdičkou, správně opište číslo 30 a potvrďte souhlas.</p>
-      <p class="done" id="done">Děkujeme, přihláška je odeslaná. Koordinátorka se vám ozve do dvou pracovních dnů. (Ukázka – formulář zatím nikam neodesílá.)</p>
+      <p class="done" id="done">Děkujeme, přihláška je odeslaná. Koordinátorka se vám ozve do dvou pracovních dnů.</p>
       <button class="btn cta" type="submit">Odeslat přihlášku</button>
     </form>
   </div>
@@ -559,7 +559,7 @@ const check=()=>{
 ['age','h','w'].forEach(i=>$(i).addEventListener('input',check));
 
 const src=['Kamarádka','Z předchozí zkušenosti','Od lékaře','Facebook','Instagram','Reklama na internetu','Rádio','Časopis','Letáček / plakát','Ostatní'];
-$('zdroj').innerHTML=src.map((s,i)=>`<label><input type="checkbox" name="zdroj" value="${s}"><span>${s}${s==='Ostatní'?':':''}</span></label>`).join('');
+$('zdroj').innerHTML=src.map((s,i)=>`<label><input type="checkbox" name="zdroj[]" value="${s}"><span>${s}${s==='Ostatní'?':':''}</span></label>`).join('');
 $('zdroj').addEventListener('change',()=>$('other').classList.toggle('on',!!$('zdroj').querySelector('input[value="Ostatní"]:checked')));
 $('dob').addEventListener('change',()=>{const d=new Date($('dob').value);if(isNaN(d))return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$('vek').value=a});
 const dlg=$('gdpr');
@@ -569,11 +569,20 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;let ok=true;
   f.querySelectorAll('input[required]:not([type=radio]):not([type=checkbox])').forEach(i=>{const b=!i.value.trim()||(i.type==='email'&&!/\S+@\S+\.\S+/.test(i.value));i.classList.toggle('bad',b);if(b)ok=false});
-  ['darovala','kojeni','zdroj'].forEach(n=>{if(!f.querySelector(`input[name=${n}]:checked`))ok=false});
+  ['darovala','kojeni','zdroj[]'].forEach(n=>{if(!f.querySelector(`input[name="${n}"]:checked`))ok=false});
   if($('spam').value.trim()!=='30'){ok=false;$('spam').classList.add('bad')}
   if(!f.souhlas.checked)ok=false;
-  $('err').style.display=ok?'none':'block';
-  if(ok){$('done').style.display='block';f.querySelector('button').textContent='Odesláno'}
+  const err=$('err'),btn=f.querySelector('button');
+  err.textContent='Vyplňte prosím všechna povinná pole označená hvězdičkou, správně opište číslo 30 a potvrďte souhlas.';
+  err.style.display=ok?'none':'block';
+  if(!ok)return;
+  const finish=()=>{$('done').style.display='block';btn.textContent='Odesláno';btn.disabled=true};
+  const live=/^https?:$/.test(location.protocol)&&!/github\.io$|claude|usercontent/.test(location.hostname);
+  if(!live){finish();return}
+  btn.disabled=true;btn.textContent='Odesílám…';
+  fetch('odeslat.php',{method:'POST',body:new FormData(f)}).then(r=>r.json()).then(j=>{
+    if(j.ok)finish();else{err.textContent=j.error||'Odeslání se nepodařilo.';err.style.display='block';btn.disabled=false;btn.textContent='Odeslat přihlášku'}
+  }).catch(()=>{err.textContent='Odeslání se nepodařilo. Zavolejte nám prosím na +420 725 005 218.';err.style.display='block';btn.disabled=false;btn.textContent='Odeslat přihlášku'});
 });
 }
 </script>

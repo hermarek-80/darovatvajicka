@@ -14,3 +14,14 @@ Soubory ABC Favorit v `assets/fonts/` jsou zatím trial verze pouze pro náhled 
 ## Poznámky
 
 - Formulář zatím nikam neodesílá – je potřeba napojit na backend / e-mail.
+
+## Odesílání přihlášky (PHP)
+
+Formulář posílá data na `odeslat.php` (běžný PHP hosting, PHP 7.4+). Na GitHub Pages ani v náhledu PHP neběží – tam formulář jen ukáže potvrzení.
+
+Nastavení je na začátku `odeslat.php`:
+- `$PRIJEMCI` – e-maily koordinátorek, kam chodí přihlášky
+- `$ODESILATEL` – adresa na doméně hostingu (kvůli doručitelnosti, SPF/DKIM)
+- `$POTVRZENI` – zda poslat dárkyni potvrzovací e-mail
+
+Ochrana: antispam „30“, dvě skrytá pole proti robotům, limit 1 odeslání / 30 s.
