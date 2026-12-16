@@ -95,16 +95,16 @@ a{color:inherit}
 .facts{background:var(--rose);color:#fff}
 .facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:34px;padding-bottom:34px}
 .facts div{display:flex;align-items:baseline;gap:14px}
-.facts b{font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1;white-space:nowrap}
+.facts b{font-variant-numeric:tabular-nums;font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1;white-space:nowrap}
 .facts span{font-size:15px;line-height:1.35;opacity:.95}
 @media(max-width:980px){.facts div{flex-direction:column;gap:4px}}
 @media(max-width:600px){.facts .wrap{grid-template-columns:1fr;gap:14px}.facts div{flex-direction:row;gap:14px}}
 </style>
 <section class="facts" aria-label="Klinika v číslech">
   <div class="wrap">
-    <div><b>8 000+</b><span>dětí se narodilo s&nbsp;naší pomocí</span></div>
-    <div><b>25 let</b><span>v reprodukční medicíně</span></div>
-    <div><b>10+ let</b><span>vedeme dárcovský program</span></div>
+    <div><b data-to="8000" data-suf="+">8 000+</b><span>dětí se narodilo s&nbsp;naší pomocí</span></div>
+    <div><b data-to="25" data-suf=" let">25 let</b><span>v reprodukční medicíně</span></div>
+    <div><b data-to="10" data-suf="+ let">10+ let</b><span>vedeme dárcovský program</span></div>
   </div>
 </section>
 
@@ -541,6 +541,15 @@ const faq=[
 ["Je darování anonymní?","Ano, zcela. Dárkyně ani příjemkyně se nikdy nedozví, kdo je ta druhá."]];
 document.getElementById('faqlist').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
 
+
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const facts=document.querySelectorAll('.facts [data-to]');
+const runCount=()=>facts.forEach(el=>{const to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now(),d=1600;
+  const step=now=>{const p=Math.min((now-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e))+suf;if(p<1)requestAnimationFrame(step)};
+  el.textContent='0'+suf;requestAnimationFrame(step)});
+if(facts.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();runCount()}},{threshold:.3});io.observe(document.querySelector('.facts'))}else runCount();
+}
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
