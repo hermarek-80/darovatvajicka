@@ -25,3 +25,29 @@ Nastavení je na začátku `odeslat.php`:
 - `$POTVRZENI` – zda poslat dárkyni potvrzovací e-mail
 
 Ochrana: antispam „30“, dvě skrytá pole proti robotům, limit 1 odeslání / 30 s.
+
+## SEO a přesměrování
+
+- `index.html` – title, meta description, canonical, Open Graph + Twitter (obrázek `assets/img/og.jpg` 1200×630), favicony, strukturovaná data (MedicalClinic + FAQPage), Google Tag Manager `GTM-MX56HLQ` (převzatý ze starého webu).
+- `robots.txt` – převzatá pravidla ze starého webu (blokace utm/fbclid/gclid parametrů a SEO robotů) + odkaz na sitemap.
+- `sitemap.xml` – úvod + ochrana osobních údajů.
+- `ochrana-osobnich-udaju.html` – plné znění (nechat schválit pověřenkyní).
+- `podekovani.html` – děkovací stránka po odeslání přihlášky (pro měření konverzí v Ads/Sklik).
+
+### Přesměrování starých adres (301)
+
+- **Apache (běžný český hosting):** `.htaccess` – staré podstránky → sekce na úvodu (`/podminky` → `/#podminky` …), ochrana údajů → nová stránka, ostatní → úvod. Zároveň vynucuje HTTPS a www.
+- **Nginx:** přidat do konfigurace serveru:
+
+```nginx
+location = /proc-darovat       { return 301 /#proc; }
+location = /podminky           { return 301 /#podminky; }
+location = /jak-darovat        { return 301 /#prubeh; }
+location = /nejcastejsi-otazky { return 301 /#otazky; }
+location = /darcovstvi-na-ivf  { return 301 /#tym; }
+location = /chci-darovat       { return 301 /#prihlaska; }
+location ~ ^/(zpracovani-osobnich-udaju|ochrana-osobnich-udaju|24851)/?$ { return 301 /ochrana-osobnich-udaju.html; }
+location ~ ^/(ostatni|mapa-webu|ochrana-autorskeho-dila|prohlaseni-o-pristupnosti|pridani-prispevku-do-diskuze|cookies)/?$ { return 301 /; }
+```
+
+- **GitHub Pages / statický hosting bez serverových pravidel:** složky se starými názvy (`podminky/`, `chci-darovat/` …) obsahují stránku, která okamžitě přesměruje. Není to „pravý“ 301, ale Google ho díky canonical odkazu pochopí. Na Apache/Nginx mají přednost pravidla výše.
