@@ -36,10 +36,8 @@ a{color:inherit}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{text-decoration:none;color:#fff;font-size:15px;font-weight:500}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-.nav.solid{background:rgba(245,241,236,.86);box-shadow:0 1px 0 rgba(74,52,43,.1)}
-.nav.solid ul a{color:var(--brown)}.nav.solid .logo .w{display:none}.nav.solid .logo .r{display:block}
+.nav.solid{background:rgba(58,38,30,.55)}
 .burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;color:#fff;cursor:pointer}
-.nav.solid .burger{color:var(--brown)}
 @media(max-width:980px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}
 .nav.open{background:var(--cream)}.nav.open ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:12px 24px 24px;gap:4px}.nav.open ul a{color:var(--brown);display:block;padding:12px 0;font-size:18px}.nav.open .logo .w{display:none}.nav.open .logo .r{display:block}.nav.open .burger{color:var(--brown)}}
 </style>
@@ -284,8 +282,9 @@ a{color:inherit}
 .coord-s h2{color:var(--brown);margin-bottom:16px}
 .coord-s .head p{color:#6a5146;font-size:18px;margin:0}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.cc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--cream);border-radius:36px;overflow:hidden}
-.cc img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;display:block}
+.cc{isolation:isolate;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--cream);border-radius:36px;overflow:hidden}
+.cc .cph{overflow:hidden;position:relative;min-height:100%;aspect-ratio:3/4}
+.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cc div{padding:32px 30px;display:flex;flex-direction:column}
 .cc h3{font-size:26px;color:var(--brown);margin-bottom:4px}
 .cc .role{font-size:14px;color:var(--rose-d);font-weight:500;margin-bottom:16px}
@@ -296,14 +295,14 @@ a{color:inherit}
 .cc .ct a.tel::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E5E57' stroke-width='2'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E")}
 .cc .ct a.mail::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E5E57' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E")}
 @media(max-width:1000px){.cgrid{grid-template-columns:1fr}}
-@media(max-width:560px){.coord-s{padding:80px 0}.cc{grid-template-columns:1fr}.cc img{aspect-ratio:4/3;object-position:50% 20%}}
+@media(max-width:560px){.coord-s{padding:80px 0}.cc{grid-template-columns:1fr}.cc .cph{aspect-ratio:4/3}.cc img{object-position:50% 20%}}
 </style>
 <section class="coord-s" id="kontakt">
   <div class="wrap">
     <div class="head"><h2>Nebudete na to sama</h2><p>Od prvního telefonátu až po den odběru vás provází koordinátorka. Zavolejte nebo napište – rády vám vše vysvětlí.</p></div>
     <div class="cgrid">
-      <article class="cc"><img src="assets/img/p-kucerova.jpg" alt="Petra Kučerová"><div><h3>Petra Kučerová</h3><span class="role">koordinátorka dárcovského programu</span><p>Zodpoví vaše první otázky, domluví vstupní návštěvu a pohlídá, abyste v každém kroku věděla, co vás čeká.</p><span class="ct"><a class="tel" href="tel:+420725005218">+420 725 005 218</a><a class="mail" href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a></span></div></article>
-      <article class="cc"><img src="assets/img/p-rakova.jpg" alt="Ing. Anna Raková"><div><h3>Ing. Anna Raková</h3><span class="role">koordinátorka dárcovského programu</span><p>Pomůže vám s termíny vyšetření i stimulace a je na telefonu, kdykoli si během programu nebudete jistá.</p><span class="ct"><a class="tel" href="tel:+420720802024">+420 720 802 024</a><a class="mail" href="mailto:anna.rakova@ivfzlin.cz">anna.rakova@ivfzlin.cz</a></span></div></article>
+      <article class="cc"><div class="cph"><img src="assets/img/p-kucerova.jpg" alt="Petra Kučerová"></div><div><h3>Petra Kučerová</h3><span class="role">koordinátorka dárcovského programu</span><p>Zodpoví vaše první otázky, domluví vstupní návštěvu a pohlídá, abyste v každém kroku věděla, co vás čeká.</p><span class="ct"><a class="tel" href="tel:+420725005218">+420 725 005 218</a><a class="mail" href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a></span></div></article>
+      <article class="cc"><div class="cph"><img src="assets/img/p-rakova.jpg" alt="Ing. Anna Raková"></div><div><h3>Ing. Anna Raková</h3><span class="role">koordinátorka dárcovského programu</span><p>Pomůže vám s termíny vyšetření i stimulace a je na telefonu, kdykoli si během programu nebudete jistá.</p><span class="ct"><a class="tel" href="tel:+420720802024">+420 720 802 024</a><a class="mail" href="mailto:anna.rakova@ivfzlin.cz">anna.rakova@ivfzlin.cz</a></span></div></article>
     </div>
   </div>
 </section>
@@ -316,14 +315,18 @@ a{color:inherit}
 .about .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .about .badges span{border:2px solid var(--rose);color:var(--rose-d);border-radius:var(--pill);padding:9px 18px;font-weight:500;font-size:14px}
 .about .bld{margin:0}
-.about .bld img{width:100%;display:block;border-radius:32px;aspect-ratio:4/3;object-fit:cover;object-position:48% 55%}
+.about .bld img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:48% 55%}
 .about .bld figcaption{font-size:14px;color:#8a7266;margin-top:10px}
 .about .nums{display:flex;gap:36px;margin:28px 0 0;flex-wrap:wrap}
 .about .nums b{display:block;font-size:40px;font-weight:500;color:var(--brown);line-height:1}
 .about .nums span{font-size:14px;color:#6a5146}
 .about h3.sub{font-size:28px;color:var(--brown);margin-bottom:28px}
 .docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.doc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:28px;display:block;margin-bottom:14px}
+.doc .ph{border-radius:28px;overflow:hidden;margin-bottom:14px}
+.doc img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.about .ph{isolation:isolate}.about .ph img,.cc img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.doc:hover img,.bld:hover img,.cc:hover img{transform:scale(1.05)}
+.bld .ph{border-radius:32px;overflow:hidden}
 .doc b{display:block;font-weight:500;color:var(--brown);font-size:18px;line-height:1.25}
 .doc span{font-size:14px;color:#8a7266}
 .about .also{margin-top:32px;color:#6a5146;font-size:15px;max-width:760px}
@@ -339,14 +342,14 @@ a{color:inherit}
         <div class="nums"><div><b>od 2000</b><span>pomáháme párům</span></div><div><b>3 000+</b><span>párů s pomocí dárkyň</span></div></div>
         <div class="badges"><span>ISO 9001</span><span>ČSN EN ISO 15189</span><span>Anonymní dárcovství</span></div>
       </div>
-      <figure class="bld"><img src="assets/img/building.jpg" alt="Budova kliniky IVF Zlín, U Lomu 638"><figcaption>Klinika IVF Zlín, U Lomu 638, Zlín</figcaption></figure>
+      <figure class="bld"><div class="ph"><img src="assets/img/building.jpg" alt="Budova kliniky IVF Zlín, U Lomu 638"></div><figcaption>Klinika IVF Zlín, U Lomu 638, Zlín</figcaption></figure>
     </div>
     <h3 class="sub">Lékaři dárcovského programu</h3>
     <div class="docs">
-      <div class="doc"><img src="assets/img/p-rumpik.jpg" alt="MUDr. David Rumpík, Ph.D."><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
-      <div class="doc"><img src="assets/img/p-krenek.jpg" alt="MUDr. Ondřej Křenek"><b>MUDr. Ondřej Křenek</b><span>primář, specialista IVF</span></div>
-      <div class="doc"><img src="assets/img/p-chovanec.jpg" alt="MUDr. Stanislav Los Chovanec"><b>MUDr. Stanislav Los Chovanec</b><span>specialista IVF</span></div>
-      <div class="doc"><img src="assets/img/p-krupkova.jpg" alt="MUDr. Soňa Krupková"><b>MUDr. Soňa Krupková</b><span>specialistka IVF</span></div>
+      <div class="doc"><div class="ph"><img src="assets/img/p-rumpik.jpg" alt="MUDr. David Rumpík, Ph.D."></div><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img src="assets/img/p-krenek.jpg" alt="MUDr. Ondřej Křenek"></div><b>MUDr. Ondřej Křenek</b><span>primář, specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img src="assets/img/p-chovanec.jpg" alt="MUDr. Stanislav Los Chovanec"></div><b>MUDr. Stanislav Los Chovanec</b><span>specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img src="assets/img/p-krupkova.jpg" alt="MUDr. Soňa Krupková"></div><b>MUDr. Soňa Krupková</b><span>specialistka IVF</span></div>
     </div>
     <p class="also">Klinika navazuje na práci prof. MUDr. Ladislava Pilky, CSc., průkopníka asistované reprodukce v Česku. Spoluzakladatelkou kliniky je MUDr. Taťána Rumpíková, Ph.D. V týmu dále pracují MUDr. Jarmila Štochlová a MUDr. Eva Karabcová.</p>
   </div>
