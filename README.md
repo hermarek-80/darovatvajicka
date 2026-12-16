@@ -9,7 +9,7 @@ Návrh nové microsite dárcovského programu kliniky IVF Zlín (herman2 studio)
 
 ## Písmo ABC Favorit
 
-Soubory ABC Favorit (`assets/fonts/fav-book|regular|medium|bold.woff2`) nejsou v repozitáři – jde o trial verzi, kterou nelze veřejně šířit. Pro náhled je nakopírujte do `assets/fonts/` lokálně, pro ostrý web je potřeba webová licence od Dinamo. Bez nich se stránka zobrazí v náhradním písmu.
+Soubory ABC Favorit v `assets/fonts/` jsou zatím trial verze pouze pro náhled klientovi. Pro ostrý web je potřeba webová licence od Dinamo.
 
 ## Poznámky
 
