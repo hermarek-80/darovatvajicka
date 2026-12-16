@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darujte vajíčko – IVF Zlín</title>
+<meta name="description" content="Darujte vajíčko a pomozte splnit sen o rodině. Dárcovský program kliniky IVF Zlín – anonymně, pod dohledem lékařů a s kompenzací výdajů až 40 000 Kč.">
+<style>
+@font-face{font-family:Fav;src:url(assets/fonts/fav-book.woff2) format("woff2");font-weight:300}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Inst;font-style:italic;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Inst;font-style:italic;src:url(assets/fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-024F}
+:root{color-scheme:light;--cream:#F5F1EC;--sand:#EAE1D6;--blush:#F2E2DC;--rose:#B27C74;--rose-d:#8E5E57;--brown:#4A342B;--ink:#3A2A23;--coral:#EC4F4F;--blue:#49599D;--pill:999px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Fav,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--pill);font:500 17px Fav,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn.cta{background:var(--coral);color:#fff}.btn.cta:hover{background:#d63f3f}
+.btn.line{border-color:currentColor;background:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.nav .logo{height:38px;display:block}
+.nav .logo .w{display:block;height:100%}.nav .logo .r{display:none;height:100%}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;color:#fff;font-size:15px;font-weight:500}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav.solid{background:rgba(245,241,236,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(74,52,43,.1)}
+.nav.solid ul a{color:var(--brown)}.nav.solid .logo .w{display:none}.nav.solid .logo .r{display:block}
+.burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;color:#fff;cursor:pointer}
+.nav.solid .burger{color:var(--brown)}
+@media(max-width:980px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}
+.nav.open{background:var(--cream)}.nav.open ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:12px 24px 24px;gap:4px}.nav.open ul a{color:var(--brown);display:block;padding:12px 0;font-size:18px}.nav.open .logo .w{display:none}.nav.open .logo .r{display:block}.nav.open .burger{color:var(--brown)}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="IVF Zlín – úvod"><img class="w" src="assets/img/logo-white.png" alt="IVF Zlín"><img class="r" src="assets/img/logo-rose.png" alt="IVF Zlín"></a>
+    <ul id="menu">
+      <li><a href="#proc">Proč darovat</a></li>
+      <li><a href="#podminky">Podmínky</a></li>
+      <li><a href="#prubeh">Jak to probíhá</a></li>
+      <li><a href="#otazky">Otázky</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="#prihlaska" class="btn cta">Chci darovat</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h20M3 18h20"/></svg></button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#6b5040}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,38,30,.72) 0%,rgba(58,38,30,.35) 45%,rgba(58,38,30,0) 70%),linear-gradient(0deg,rgba(58,38,30,.55),rgba(58,38,30,0) 45%)}
+.hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:72px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 28px;font-size:clamp(30px,5vw,64px);font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.pills span{display:inline-block;border:3px solid #fff;border-radius:var(--pill);padding:.16em .55em .2em;opacity:0;transform:translateY(14px);animation:pin .7s cubic-bezier(.2,.7,.2,1) forwards}
+.pills span:nth-child(2){margin-left:1.4em;animation-delay:.15s}
+.pills span:nth-child(3){margin-left:.6em;animation-delay:.3s}
+@keyframes pin{to{opacity:1;transform:none}}
+.hero .lead{max-width:520px;font-size:clamp(17px,1.6vw,20px);margin-bottom:32px;opacity:.95}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.hero .btn.line{color:#fff}.hero .btn.line:hover{background:#fff;color:var(--brown)}
+.chip{position:absolute;right:24px;bottom:72px;min-width:280px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 26px;max-width:260px}
+.chip b{display:block;white-space:nowrap;font-size:34px;font-weight:500;line-height:1.05}
+.chip small{font-size:14px;opacity:.9}
+@media(max-width:820px){.hero img.bg{object-position:72% 20%}.hero::before{background:linear-gradient(0deg,rgba(58,38,30,.85) 0%,rgba(58,38,30,.45) 55%,rgba(58,38,30,.1) 100%)}.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
+</style>
+<section class="hero" id="top">
+  <img class="bg" src="assets/img/hero.jpg" alt="Usměvavá mladá žena v podzimním parku">
+  <div class="wrap">
+    <h1 class="pills" aria-label="Darujte vajíčko a splňte sen o rodině"><span>Darujte</span><span>vajíčko</span><span>a splňte sen</span></h1>
+    <p class="lead">Pro některé páry je darované vajíčko jedinou cestou k vlastnímu miminku. Vy můžete být ta, díky které se jejich příběh začne psát.</p>
+    <div class="acts">
+      <a href="#prihlaska" class="btn cta">Chci se stát dárkyní</a>
+      <a href="#podminky" class="btn line">Můžu darovat?</a>
+    </div>
+    <div class="chip"><b>až 40 000 Kč</b><small>kompenzace výdajů spojených s darováním</small></div>
+  </div>
+</section>
+
+<style>
+.facts{background:var(--rose);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:34px;padding-bottom:34px}
+.facts div{display:flex;align-items:baseline;gap:14px}
+.facts b{font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1;white-space:nowrap}
+.facts span{font-size:15px;line-height:1.35;opacity:.95}
+@media(max-width:760px){.facts .wrap{grid-template-columns:1fr;gap:14px}}
+</style>
+<section class="facts" aria-label="Klinika v číslech">
+  <div class="wrap">
+    <div><b>8 000+</b><span>dětí se narodilo s&nbsp;naší pomocí</span></div>
+    <div><b>25 let</b><span>v reprodukční medicíně</span></div>
+    <div><b>10+ let</b><span>vedeme dárcovský program</span></div>
+  </div>
+</section>
+
+<style>
+.why{padding:120px 0}
+.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.why figure{margin:0;position:relative}
+.why figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 32px 32px;display:block}
+.why figure figcaption{position:absolute;left:-18px;bottom:40px;background:var(--cream);border:2px solid var(--rose);color:var(--rose-d);border-radius:var(--pill);padding:12px 24px;font-weight:500;font-size:16px}
+.why h2{margin-bottom:20px;color:var(--brown)}
+.why .intro{font-size:19px;color:#6a5146;max-width:560px;margin-bottom:36px}
+.reasons{list-style:none;margin:0;padding:0;border-top:1px solid rgba(74,52,43,.15)}
+.reasons li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid rgba(74,52,43,.15)}
+.reasons svg{width:44px;height:44px;color:var(--rose)}
+.reasons h3{font-size:20px;margin-bottom:4px;color:var(--brown)}
+.reasons p{margin:0;font-size:16px;color:#6a5146}
+@media(max-width:900px){.why{padding:80px 0}.why .wrap{grid-template-columns:1fr;gap:48px}.why figure{max-width:440px}.why figure figcaption{left:12px}}
+</style>
+<section class="why" id="proc">
+  <div class="wrap">
+    <figure><img src="assets/img/feet.jpg" alt="Dlaně rodičů tvoří srdce kolem nožiček miminka"><figcaption>Malý krok pro vás, celý svět pro ně</figcaption></figure>
+    <div>
+      <h2>Proč darovat vajíčko</h2>
+      <p class="intro">Neplodnost se týká stále více párů. Když vlastní vajíčka opakovaně nefungují, je darování pro ženu často jedinou šancí otěhotnět. A vy u toho získáte víc, než byste čekala.</p>
+      <ul class="reasons">
+        <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 36s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 35 19c0 9.5-13 17-13 17Z"/></svg><div><h3>Pomůžete splnit sen o rodině</h3><p>Díky vám může žena prožít těhotenství a porodit vlastní dítě.</p></div></li>
+        <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="22" r="13"/><path d="M22 15v14M15 22h14"/></svg><div><h3>Dozvíte se víc o svém zdraví</h3><p>Zdarma projdete gynekologickým vyšetřením, testy reprodukčního zdraví i vyšetřením na pohlavní choroby.</p></div></li>
+        <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 8c0 9 14 10 14 19s-14 6-14 11M29 8c0 9-14 10-14 19M29 38c0-3-2-5-5-6.5"/></svg><div><h3>Poznáte svou genetiku</h3><p>Genetické testy ukážou, zda nejste přenašečkou dědičných onemocnění. Hodí se to i pro vaše budoucí plánování rodiny.</p></div></li>
+        <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="17" width="26" height="19" rx="5"/><path d="M15 17v-4a7 7 0 0 1 14 0v4"/></svg><div><h3>Anonymně a pod dohledem lékařů</h3><p>Darování je legální, dobrovolné a zcela anonymní. Celým procesem vás provede zkušený tým.</p></div></li>
+        <li><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="13" width="30" height="20" rx="5"/><circle cx="22" cy="23" r="4"/></svg><div><h3>Kompenzace až 40 000 Kč</h3><p>Darování je bezplatné, ale proplatíme vám výdaje a čas, který mu věnujete.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.can{background:var(--sand);padding:120px 0}
+.can .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.can h2{color:var(--brown);margin-bottom:20px}
+.can .intro{color:#6a5146;font-size:19px;margin-bottom:32px;max-width:520px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.checks li::before{content:"";flex:none;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.5 13.5l3.6 3.6 7.4-8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
+.tester{background:var(--cream);border-radius:36px;padding:40px;box-shadow:0 30px 60px -30px rgba(74,52,43,.35)}
+.tester h3{font-size:28px;color:var(--brown);margin-bottom:6px}
+.tester>p{color:#6a5146;font-size:16px;margin-bottom:26px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--brown)}
+.fields input{height:54px;border-radius:18px;border:2px solid #dccfc2;background:#fff;padding:0 16px;font:500 18px Fav,sans-serif;color:var(--ink)}
+.fields input:focus{border-color:var(--rose);outline:none}
+.result{border-radius:24px;padding:22px 24px;background:var(--blush);color:var(--brown);min-height:110px;transition:background .3s}
+.result b{display:block;font-size:20px;font-weight:500;margin-bottom:4px}
+.result p{margin:0;font-size:15px}
+.result.ok{background:#e4ecdf}.result.no{background:#f6dcd6}
+.bmi{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:14px;color:#6a5146}
+.bmi strong{font-size:22px;font-weight:500;color:var(--brown)}
+.tester .note{font-size:13px;color:#8a7266;margin:16px 0 0}
+@media(max-width:900px){.can{padding:80px 0}.can .wrap{grid-template-columns:1fr;gap:40px}.tester{padding:28px 22px}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+</style>
+<section class="can" id="podminky">
+  <div class="wrap">
+    <div>
+      <h2>Můžu se stát dárkyní?</h2>
+      <p class="intro">Dárkyní se může stát zdravá žena, která splňuje několik základních podmínek. O konečné vhodnosti vždy rozhoduje lékař.</p>
+      <ul class="checks">
+        <li>Je vám 18 až 33 let</li>
+        <li>Vaše BMI je nejvýše 30</li>
+        <li>Jste fyzicky i psychicky zdravá</li>
+        <li>Nejste těhotná a nekojíte</li>
+        <li>V rodině se nevyskytují závažná genetická ani psychická onemocnění</li>
+        <li>Pravidelně nepijete alkohol a neužíváte návykové látky</li>
+        <li>Neužíváte léky předepsané psychiatrem</li>
+        <li>Úspěšně projdete vstupními vyšetřeními na klinice</li>
+      </ul>
+    </div>
+    <div class="tester">
+      <h3>Rychlá kontrola za 10 vteřin</h3>
+      <p>Zadejte věk, výšku a váhu a hned uvidíte, jestli splňujete základní podmínky.</p>
+      <div class="fields">
+        <label>Věk<input id="age" type="number" inputmode="numeric" min="15" max="60" placeholder="25"></label>
+        <label>Výška (cm)<input id="h" type="number" inputmode="numeric" min="130" max="210" placeholder="168"></label>
+        <label>Váha (kg)<input id="w" type="number" inputmode="numeric" min="35" max="200" placeholder="60"></label>
+      </div>
+      <div class="result" id="res" aria-live="polite"><b>Vyplňte údaje výše</b><p>Výsledek se ukáže hned po zadání.</p></div>
+      <p class="note">Výpočet je orientační. Pokud si nejste jistá, ozvěte se koordinátorkám – rády vám poradí.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{padding:120px 0}
+.steps .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.steps h2{color:var(--brown)}
+.steps .head p{max-width:440px;color:#6a5146;margin:0}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;counter-reset:s;position:relative}
+.track::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--rose) 0 8px,transparent 8px 16px)}
+.track li{position:relative;counter-increment:s}
+.track li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--cream);border:2px solid var(--rose);color:var(--rose-d);font-size:22px;font-weight:500;margin-bottom:22px;position:relative}
+.track li:last-child::before{background:var(--coral);border-color:var(--coral);color:#fff}
+.track h3{font-size:19px;color:var(--brown);margin-bottom:8px}
+.track p{font-size:15px;color:#6a5146;margin:0}
+.calm{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px}
+.calm span{border:2px solid var(--rose);color:var(--rose-d);border-radius:var(--pill);padding:10px 20px;font-weight:500;font-size:15px}
+@media(max-width:980px){.steps{padding:80px 0}.track{grid-template-columns:minmax(0,1fr);gap:0}.track::before{left:27px;right:auto;top:28px;bottom:110px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--rose) 0 8px,transparent 8px 16px)}.track li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:20px;padding-bottom:28px}.track li::before{grid-row:span 2;margin:0}}
+</style>
+<section class="steps" id="prubeh">
+  <div class="wrap">
+    <div class="head"><h2>Jak darování probíhá</h2><p>Od prvního kontaktu až po odběr vás provází koordinátorka. Na každém kroku víte, co vás čeká.</p></div>
+    <ol class="track">
+      <li><h3>Vyplníte dotazník</h3><p>Krátký online formulář zabere pár minut. Nic vás nezavazuje.</p></li>
+      <li><h3>Ozve se koordinátorka</h3><p>Vysvětlí vám celý postup, odpoví na otázky a domluví první návštěvu.</p></li>
+      <li><h3>První návštěva</h3><p>Seznámíte se s lékařem a absolvujete odběr krve na hormonální, sérologické a genetické testy.</p></li>
+      <li><h3>Zařazení do programu</h3><p>Když výsledky vyjdou dobře, zařadíme vás mezi dárkyně a čekáme na vhodnou příjemkyni.</p></li>
+      <li><h3>Stimulace</h3><p>Necelé dva týdny si doma aplikujete hormonální injekce. Lékaři vás průběžně kontrolují na ultrazvuku.</p></li>
+      <li><h3>Odběr vajíček</h3><p>Trvá asi 15 minut v krátké celkové anestezii. Po odpočinku jdete domů ještě týž den.</p></li>
+    </ol>
+    <div class="calm"><span>První kontakt je nezávazný</span><span>Rozhodnutí je vždy na vás</span><span>Zcela anonymní</span></div>
+  </div>
+</section>
+
+<style>
+.money{background:var(--brown);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+.money .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+.money .big{white-space:nowrap;font-size:clamp(52px,8.6vw,124px);font-weight:500;line-height:.9;letter-spacing:-.03em;margin:0 0 20px}
+.money .big small{display:block;white-space:normal;font-size:clamp(20px,2vw,26px);letter-spacing:0;font-weight:400;opacity:.8;margin-bottom:14px}
+.money p{font-size:18px;opacity:.9;max-width:520px}
+.money ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.money li{border:2px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 24px}
+.money li b{display:block;font-weight:500;font-size:19px;margin-bottom:2px}
+.money li span{opacity:.8;font-size:15px}
+.money::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border:2px solid rgba(178,124,116,.5);border-radius:50%}
+@media(max-width:900px){.money{padding:80px 0}.money .wrap{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="money" id="kompenzace">
+  <div class="wrap">
+    <div>
+      <p class="big"><small>Kompenzace výdajů</small>až 40&nbsp;000&nbsp;Kč</p>
+      <p>Zákon nedovoluje za darování platit. Klinika vám ale proplatí výdaje spojené s darováním a čas, který mu věnujete.</p>
+    </div>
+    <ul>
+      <li><b>Vyplaceno v den odběru</b><span>Peníze dostanete hned, nemusíte na nic čekat.</span></li>
+      <li><b>Vyšetření zdarma</b><span>Hormonální, genetické i infekční testy hradí klinika.</span></li>
+      <li><b>Můžete darovat opakovaně</b><span>Pokud jste na stimulaci reagovala dobře, můžete se zapojit znovu.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.story{padding:120px 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
+.story figure{margin:0;position:relative}
+.story img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:35% 50%;border-radius:32px;display:block}
+.story figure small{position:absolute;right:16px;bottom:12px;color:#fff;font-size:12px;opacity:.8}
+.story h2{color:var(--brown);margin-bottom:24px}
+.story blockquote{margin:0 0 24px;font:italic 400 clamp(26px,2.6vw,34px)/1.25 Inst,Georgia,serif;color:var(--rose-d)}
+.story p{color:#6a5146}
+.story .who{display:inline-block;border:2px solid var(--rose);color:var(--rose-d);border-radius:var(--pill);padding:8px 18px;font-weight:500;font-size:15px;margin-top:6px}
+@media(max-width:900px){.story{padding:80px 0}.story .wrap{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="story">
+  <div class="wrap">
+    <figure><img src="assets/img/couple.jpg" alt="Těhotná žena v objetí partnera na letní louce"><small>Ilustrační foto</small></figure>
+    <div>
+      <h2>Za každým darem je příběh</h2>
+      <blockquote>Sedm let čekání. Dnes mají dceru – díky ženě, kterou nikdy nepoznají.</blockquote>
+      <p>Radka a Honza čekali na dítě dlouhých sedm let. Když genetické vyšetření ukázalo, že Radka je přenašečkou závažného onemocnění, zvolili léčbu s darovaným vajíčkem. Dnes mají dceru a v mrazáku čeká embryo pro sourozence.</p>
+      <span class="who">Radka (34) a Honza (36), pacienti IVF Zlín</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.team{background:var(--blush);padding:110px 0 0;overflow:hidden}
+.team .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:end}
+.team .doc{position:relative;align-self:end}
+.team .doc img{width:100%;max-width:470px;display:block;margin:0 auto}
+.team .doc .tag{position:absolute;left:0;bottom:48px;background:var(--cream);border-radius:22px;padding:14px 20px;box-shadow:0 20px 40px -20px rgba(74,52,43,.4)}
+.team .doc .tag b{display:block;font-weight:500;color:var(--brown)}
+.team .doc .tag span{font-size:14px;color:#6a5146}
+.team .txt{padding-bottom:110px}
+.team h2{color:var(--brown);margin-bottom:20px}
+.team .txt>p{color:#6a5146;font-size:18px;max-width:560px;margin-bottom:36px}
+.coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.coord{background:var(--cream);border-radius:28px;padding:24px}
+.coord b{display:block;font-size:19px;font-weight:500;color:var(--brown)}
+.coord span{display:block;font-size:14px;color:#8a7266;margin-bottom:14px}
+.coord a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;color:var(--rose-d);font-size:17px}
+@media(max-width:900px){.team{padding-top:80px}.team .wrap{grid-template-columns:1fr;gap:24px}.team .txt{padding-bottom:0;order:-1}.team .doc img{max-width:360px}}
+@media(max-width:520px){.coords{grid-template-columns:1fr}}
+</style>
+<section class="team" id="kontakt">
+  <div class="wrap">
+    <div class="doc">
+      <img src="assets/img/doctor.png" alt="MUDr. David Rumpík, Ph.D.">
+      <div class="tag"><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky IVF Zlín</span></div>
+    </div>
+    <div class="txt">
+      <h2>Nebudete na to sama</h2>
+      <p>Dárcovský program vedeme přes deset let. O dárkyně se starají dvě koordinátorky, které znají každý krok a jsou vám k dispozici po telefonu i e-mailem.</p>
+      <div class="coords">
+        <div class="coord"><b>Petra Kučerová</b><span>koordinátorka dárcovského programu</span><a href="tel:+420725005218">+420 725 005 218</a></div>
+        <div class="coord"><b>Ing. Anna Raková</b><span>koordinátorka dárcovského programu</span><a href="tel:+420720802024">+420 720 802 024</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{padding:120px 0}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px}
+.faq h2{color:var(--brown);margin-bottom:16px}
+.faq .side p{color:#6a5146}
+.faq details{border-bottom:1px solid rgba(74,52,43,.18)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-size:20px;font-weight:500;color:var(--brown)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--rose);position:relative;transition:transform .25s,background .25s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--rose-d);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--blush)}
+.faq details p{color:#6a5146;margin:0 0 24px;max-width:640px}
+@media(max-width:900px){.faq{padding:80px 0}.faq .wrap{grid-template-columns:1fr;gap:24px}.faq summary{font-size:18px}}
+</style>
+<section class="faq" id="otazky">
+  <div class="wrap">
+    <div class="side"><h2>Na co se nejčastěji ptáte</h2><p>Nenašla jste odpověď? Napište nám přes formulář níže nebo zavolejte koordinátorce.</p></div>
+    <div id="faqlist"></div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--rose);color:#fff;padding:110px 0}
+.join .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.join h2{margin-bottom:20px}
+.join .side p{font-size:18px;opacity:.95;max-width:460px}
+.join form{background:var(--cream);color:var(--ink);border-radius:36px;padding:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.join label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--brown)}
+.join label.full{grid-column:1/-1}
+.join input,.join textarea{border-radius:18px;border:2px solid #dccfc2;background:#fff;padding:14px 16px;font:400 16px Fav,sans-serif;color:var(--ink)}
+.join input{height:54px}
+.join textarea{min-height:120px;resize:vertical}
+.join input:focus,.join textarea:focus{border-color:var(--rose);outline:none}
+.join .agree{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;font-size:14px;color:#6a5146}
+.join .agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--rose)}
+.join .btn{grid-column:1/-1;justify-self:start}
+.join .done{grid-column:1/-1;background:#e4ecdf;border-radius:20px;padding:18px 20px;color:var(--brown);display:none}
+.join .err{grid-column:1/-1;color:#b3261e;font-size:14px;display:none}
+@media(max-width:900px){.join{padding:80px 0}.join .wrap{grid-template-columns:1fr;gap:36px}.join form{padding:26px 20px}}
+@media(max-width:520px){.join form{grid-template-columns:1fr}}
+</style>
+<section class="join" id="prihlaska">
+  <div class="wrap">
+    <div class="side">
+      <h2>Udělejte první krok</h2>
+      <p>Vyplňte krátký formulář a koordinátorka se vám ozve. První kontakt vás k ničemu nezavazuje – v klidu se zeptáte na vše, co potřebujete vědět.</p>
+    </div>
+    <form id="form" novalidate>
+      <label class="full">Jméno a příjmení<input name="n" required autocomplete="name"></label>
+      <label>E-mail<input name="e" type="email" required autocomplete="email"></label>
+      <label>Telefon<input name="p" type="tel" autocomplete="tel"></label>
+      <label>Rok narození<input name="y" type="number" inputmode="numeric" min="1980" max="2010"></label>
+      <label>Jak jste se o nás dozvěděla?<input name="s"></label>
+      <label class="full">Vaše otázka nebo zpráva<textarea name="m"></textarea></label>
+      <label class="agree"><input type="checkbox" name="a" required>Souhlasím se zpracováním osobních údajů za účelem kontaktování koordinátorkou.</label>
+      <p class="err" id="err">Vyplňte prosím jméno, e-mail a potvrďte souhlas se zpracováním údajů.</p>
+      <p class="done" id="done">Odesláno. Koordinátorka se vám ozve do dvou pracovních dnů. (Ukázka – formulář zatím nikam neodesílá.)</p>
+      <button class="btn cta" type="submit">Odeslat a nechat si zavolat</button>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--ink);color:#e9dfd6}
+.foot .photo{height:340px;background:center 60%/cover no-repeat;position:relative}
+.foot .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),rgba(58,42,35,.1) 70%)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:40px;padding-top:24px;padding-bottom:56px;position:relative}
+.foot img.lg{height:52px;margin-bottom:18px}
+.foot h3{font-size:15px;font-weight:500;color:#fff;margin-bottom:12px}
+.foot p,.foot a{font-size:15px;line-height:1.7;margin:0;text-decoration:none;color:#d9cbc0}
+.foot a:hover{color:#fff}
+.foot .bar{border-top:1px solid rgba(255,255,255,.12)}
+.foot .bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px;font-size:13px;color:#a8968a}
+@media(max-width:900px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .wrap>div:first-child{grid-column:1/-1}.foot .photo{height:220px}}
+</style>
+<footer class="foot">
+  <div class="photo" style="background-image:url(assets/img/building.jpg)" role="img" aria-label="Budova kliniky IVF Zlín"></div>
+  <div class="wrap">
+    <div><img class="lg" src="assets/img/logo-white.png" alt="IVF Zlín"><p>Dárcovský program kliniky IVF Zlín.<br>Pomáháme plnit sny o rodině už 25 let.</p></div>
+    <div><h3>Adresa</h3><p>IVF Zlín<br>U Lomu 638<br>760 01 Zlín</p></div>
+    <div><h3>Kontakt</h3><p><a href="tel:+420725005218">+420 725 005 218</a><br><a href="tel:+420720802024">+420 720 802 024</a><br><a href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a></p></div>
+    <div><h3>Odkazy</h3><p><a href="#podminky">Podmínky</a><br><a href="#prubeh">Jak to probíhá</a><br><a href="#otazky">Časté otázky</a><br><a href="https://www.ivfzlin.cz">ivfzlin.cz</a></p></div>
+  </div>
+  <div class="bar"><div class="wrap"><span>© 2026 IVF Zlín</span><span>Zpracování osobních údajů</span></div></div>
+</footer>
+
+<script>
+{
+const faq=[
+["Proč je darování vajíček důležité?","Neplodnost se týká stále více párů. Pro ženy, kterým vlastní vajíčka opakovaně nefungují, je darované vajíčko často jedinou možností, jak otěhotnět a prožít vlastní těhotenství."],
+["Jak se stanu dárkyní?","Stačí vám 18 až 33 let, alespoň středoškolské vzdělání a dobré zdraví. Začíná se konzultací s lékařem a odběrem krve. Hormonální antikoncepce registraci nebrání."],
+["Může se stát, že mě nepřijmou?","Ano. Důvodem mohou být výsledky vyšetření nebo nízká zásoba vajíček. Lékař vám vždy vysvětlí, proč se tak rozhodl."],
+["Dostanu za darování odměnu?","Platit za darování zákon nedovoluje. Klinika vám ale proplatí výdaje spojené s darováním až do výše 40 000 Kč, a to v den odběru. Všechna vyšetření máte zdarma."],
+["Co je stimulace a má nějaká rizika?","Necelé dva týdny si sama aplikujete hormonální injekce a docházíte na ultrazvukové kontroly. Komplikace jsou vzácné – může jít o zarudnutí či bolest v místě vpichu, výjimečně o hyperstimulační syndrom."],
+["Bolí odběr a co následuje?","Odběr probíhá v krátké celkové anestezii, trvá asi 15 minut a provádí se tenkou jehlou. Poté si odpočinete pod dohledem a ještě týž den odcházíte domů v doprovodu dospělé osoby. Mírné křeče nebo výkyvy nálad jsou běžné a rychle odezní."],
+["Můžu darovat vícekrát?","Ano. Pokud jste na stimulaci reagovala dobře, můžete darovat opakovaně. Darování neovlivní vaši budoucí plodnost – mnoho dárkyň má později vlastní děti."],
+["Je darování anonymní?","Ano, zcela. Dárkyně ani příjemkyně se nikdy nedozví, kdo je ta druhá."]];
+document.getElementById('faqlist').innerHTML=faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
+
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const bg=document.getElementById('burger');
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const $=id=>document.getElementById(id),res=$('res');
+const check=()=>{
+  const a=+$('age').value,h=+$('h').value,w=+$('w').value;
+  if(!a&&!h&&!w){res.className='result';res.innerHTML='<b>Vyplňte údaje výše</b><p>Výsledek se ukáže hned po zadání.</p>';return}
+  const bmi=h&&w?w/((h/100)**2):0, issues=[];
+  if(a&&(a<18||a>33))issues.push(a<18?'Dárkyní se můžete stát od 18 let.':'Horní věková hranice pro dárkyně je 33 let.');
+  if(bmi&&bmi>30)issues.push('BMI nad 30 je mimo podmínky programu.');
+  const b=bmi?`<div class="bmi">Vaše BMI <strong>${bmi.toFixed(1).replace('.',',')}</strong></div>`:'';
+  if(issues.length){res.className='result no';res.innerHTML=`<b>Tentokrát to bohužel nevychází</b><p>${issues.join(' ')}</p>${b}`}
+  else if(a&&bmi){res.className='result ok';res.innerHTML=`<b>Základní podmínky splňujete</b><p>Skvělé! Další krok je krátký formulář – koordinátorka se vám ozve.</p>${b}`}
+  else{res.className='result';res.innerHTML=`<b>Zatím to vypadá dobře</b><p>Doplňte zbývající údaje.</p>${b}`}
+};
+['age','h','w'].forEach(i=>$(i).addEventListener('input',check));
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const ok=f.n.value.trim()&&/\S+@\S+\.\S+/.test(f.e.value)&&f.a.checked;
+  $('err').style.display=ok?'none':'block';
+  if(ok){$('done').style.display='block';f.querySelector('button').textContent='Odesláno'}
+});
+}
+</script>
+</body>
+</html>
