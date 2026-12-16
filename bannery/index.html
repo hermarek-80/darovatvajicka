@@ -34,20 +34,20 @@ p.gi{color:#6a5146;margin-bottom:24px;max-width:820px}
 .url{font-weight:500;opacity:.9;white-space:nowrap}
 
 /* RECT / SQUARE: fotka celá, text vlevo dole */
-.t-rect .ph{object-position:80% 22%}
+.t-rect .ph{object-position:30% 15%}
 .t-rect .sh{background:linear-gradient(90deg,rgba(52,34,27,.88) 0%,rgba(52,34,27,.55) 45%,rgba(52,34,27,0) 75%),linear-gradient(0deg,rgba(52,34,27,.55),rgba(52,34,27,0) 50%)}
 .t-rect .in{padding:6cqmin 7cqmin;justify-content:space-between}
 .t-rect .lg{width:27cqw;max-width:220px;margin-bottom:2cqmin}
-.t-rect .pl{font-size:8.4cqmin}
+.t-rect .pl{font-size:7.2cqmin}
 .t-rect .sub{font-size:4.6cqmin;margin:3.6cqmin 0 4cqmin;max-width:56cqw}
 .t-rect .cta{font-size:4.6cqmin;padding:2.6cqmin 5cqmin}
 
 /* TALL: fotka nahoře, text dole */
-.t-tall .ph{object-position:66% 20%}
-.t-tall .sh{background:linear-gradient(0deg,rgba(52,34,27,.95) 0%,rgba(52,34,27,.75) 38%,rgba(52,34,27,.1) 66%,rgba(52,34,27,0) 80%)}
+.t-tall{background:var(--dark)}.t-tall .ph{height:56%;object-position:64% 0%}
+.t-tall .sh{background:linear-gradient(0deg,var(--dark) 44%,rgba(52,34,27,.55) 54%,rgba(52,34,27,0) 66%)}
 .t-tall .in{padding:7cqw 8cqw;justify-content:flex-end}
 .t-tall .lg{position:absolute;top:7cqw;left:8cqw;width:40cqw}
-.t-tall .pl{font-size:9.5cqw}
+.t-tall .pl{font-size:8.6cqw}
 .t-tall .sub{font-size:5.2cqw;margin:5cqw 0 5.5cqw}
 .t-tall .cta{font-size:5.4cqw;padding:3.4cqw 6cqw;align-self:flex-start}
 .t-tall .url{font-size:3.8cqw;margin-top:4cqw}
@@ -75,6 +75,11 @@ p.gi{color:#6a5146;margin-bottom:24px;max-width:820px}
 .t-strip .cta{font-size:min(20cqh,3.6cqw,20px);padding:.6em 1.1em;margin-left:auto;flex:none}
 
 .t-strip.sm .lg{height:min(34cqh,9cqw)}.t-strip.sm .txt{font-size:min(20cqh,4.6cqw)}.t-strip.sm .cta{font-size:3.6cqw;padding:.6em .9em}.t-strip.sm .in{gap:2.4cqw;padding:0 2.4cqw}
+
+/* SOCIAL 1080: menší pilulky, obličej mimo text */
+.soc.t-tall .pl{font-size:7.6cqw}
+.soc.t-rect .ph{object-position:30% 15%}
+.soc.t-rect .pl{font-size:6.4cqmin}
 /* SOCIAL varianty */
 .v-feet{background:var(--cream);color:var(--brown)}
 .v-feet .ph{height:56%;object-position:50% 42%}
@@ -90,12 +95,12 @@ p.gi{color:#6a5146;margin-bottom:24px;max-width:820px}
 .v-feet .lg{width:24cqw}
 
 .v-money{background:var(--brown)}
-.v-money .ph{height:52%;object-position:66% 18%}
+.v-money .ph{height:52%;object-position:56% 18%}
 .v-money .sh{background:linear-gradient(0deg,var(--brown) 48%,rgba(74,52,43,0) 62%)}
 .v-money .in{padding:6cqw 7cqw;justify-content:flex-end}
 .v-money .lg{position:absolute;top:6cqw;left:7cqw;width:30cqw}
 .v-money .k{font-size:4.4cqw;opacity:.85}
-.v-money .big{font-size:13.2cqw;font-weight:500;line-height:.95;letter-spacing:-.02em;margin:1.5cqw 0 4cqw;white-space:nowrap}
+.v-money .big{font-size:10.6cqw;font-weight:500;line-height:.95;letter-spacing:-.02em;margin:1.5cqw 0 4cqw;white-space:nowrap}
 .v-money .chips{display:flex;flex-wrap:wrap;gap:2cqw;margin-bottom:5cqw}
 .v-money .chips span{border:.35cqw solid rgba(255,255,255,.55);border-radius:999px;padding:1.6cqw 3.4cqw;font-size:3.6cqw;font-weight:500}
 .v-money .cta{font-size:4.2cqw;padding:3.2cqw 5.5cqw;align-self:flex-start}
@@ -159,7 +164,7 @@ for(const grp of G){
   html+=`<h2 class="grp">${grp.g}</h2><p class="gi">${grp.i}</p><div class="row">`;
   for(const [s,t,label,name] of grp.l){
     const [w,h]=s.split('x').map(Number);
-    const cls=(w<=320&&t==='strip')?'t-strip sm':t==='feet'?(w===h?'v-feet sq':'v-feet'):t==='money'?'v-money':'t-'+t;
+    const soc=w===1080?' soc':'';const cls=((w<=320&&t==='strip')?'t-strip sm':t==='feet'?(w===h?'v-feet sq':'v-feet'):t==='money'?'v-money':'t-'+t)+soc;
     const sc=w>700?Math.min(1,(w>1000?520:700)/w):1;
     const fname=name||`${s}-${t}`;
     html+=`<div class="item"><div style="width:${w*sc}px;height:${h*sc}px"><div class="b ${cls}" data-file="${fname}" data-w="${w}" data-h="${h}" style="width:${w}px;height:${h}px;transform:scale(${sc});transform-origin:0 0">${T[t](w,h)}</div></div><small>${w}×${h} – ${label}</small></div>`;
