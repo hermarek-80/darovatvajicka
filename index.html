@@ -435,7 +435,7 @@ a{color:inherit}
       <fieldset><legend>Kojíte aktuálně? *</legend><div class="opts">
         <label><input type="radio" name="kojeni" value="ano" required><span>Ano</span></label>
         <label><input type="radio" name="kojeni" value="ne"><span>Ne</span></label></div></fieldset>
-      <fieldset><legend>Jak jste se o nás dozvěděla? *</legend><div class="opts" id="zdroj"></div>
+      <fieldset><legend>Jak jste se o nás dozvěděla? * <span style="font-weight:400;color:#8a7266">(můžete vybrat více)</span></legend><div class="opts" id="zdroj"></div>
         <input type="text" name="zdroj_jine" class="other" id="other" placeholder="Napište, odkud o nás víte" aria-label="Ostatní – upřesnění"></fieldset>
       <p class="sec">Ochrana proti spamu</p>
       <label class="s2">Zadejte číslo „30“ *<input type="text" name="antispam" id="spam" required inputmode="numeric"></label>
@@ -559,8 +559,8 @@ const check=()=>{
 ['age','h','w'].forEach(i=>$(i).addEventListener('input',check));
 
 const src=['Kamarádka','Z předchozí zkušenosti','Od lékaře','Facebook','Instagram','Reklama na internetu','Rádio','Časopis','Letáček / plakát','Ostatní'];
-$('zdroj').innerHTML=src.map((s,i)=>`<label><input type="radio" name="zdroj" value="${s}"${i?'':' required'}><span>${s}${s==='Ostatní'?':':''}</span></label>`).join('');
-$('zdroj').addEventListener('change',e=>$('other').classList.toggle('on',e.target.value==='Ostatní'));
+$('zdroj').innerHTML=src.map((s,i)=>`<label><input type="checkbox" name="zdroj" value="${s}"><span>${s}${s==='Ostatní'?':':''}</span></label>`).join('');
+$('zdroj').addEventListener('change',()=>$('other').classList.toggle('on',!!$('zdroj').querySelector('input[value="Ostatní"]:checked')));
 $('dob').addEventListener('change',()=>{const d=new Date($('dob').value);if(isNaN(d))return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$('vek').value=a});
 const dlg=$('gdpr');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gdpr]');if(a){e.preventDefault();try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}});
