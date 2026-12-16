@@ -2,14 +2,16 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="assets/img/hero-1200.webp" imagesrcset="assets/img/hero-m.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-2000.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fav-medium.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/fav-regular.woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darujte vajíčko – IVF Zlín</title>
 <meta name="description" content="Darujte vajíčko a pomozte splnit sen o rodině. Dárcovský program kliniky IVF Zlín – anonymně, pod dohledem lékařů a s kompenzací výdajů až 40 000 Kč.">
 <style>
-@font-face{font-family:Fav;src:url(assets/fonts/fav-book.woff2) format("woff2");font-weight:300}
-@font-face{font-family:Fav;src:url(assets/fonts/fav-regular.woff2) format("woff2");font-weight:400}
-@font-face{font-family:Fav;src:url(assets/fonts/fav-medium.woff2) format("woff2");font-weight:500}
-@font-face{font-family:Fav;src:url(assets/fonts/fav-bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-regular.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-medium.woff2) format("woff2");font-display:swap;font-weight:500}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-bold.woff2) format("woff2");font-display:swap;font-weight:700}
 :root{color-scheme:light;--cream:#F5F1EC;--sand:#EAE1D6;--blush:#F2E2DC;--rose:#B27C74;--rose-d:#8E5E57;--brown:#4A342B;--ink:#3A2A23;--coral:#EC4F4F;--blue:#49599D;--pill:999px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -43,7 +45,7 @@ a{color:inherit}
 </style>
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="IVF Zlín – úvod"><img class="w" src="assets/img/logo-white.png" alt="IVF Zlín"><img class="r" src="assets/img/logo-rose.png" alt="IVF Zlín"></a>
+    <a href="#top" class="logo" aria-label="IVF Zlín – úvod"><img class="w" src="assets/img/logo-white.webp" alt="IVF Zlín"><img class="r" src="assets/img/logo-rose.webp" alt="IVF Zlín"></a>
     <ul id="menu">
       <li><a href="#proc">Proč darovat</a></li>
       <li><a href="#podminky">Podmínky</a></li>
@@ -77,7 +79,7 @@ a{color:inherit}
 @media(max-width:820px){.hero img.bg{object-position:72% 20%}.hero::before{background:linear-gradient(90deg,rgba(52,34,27,.75) 0%,rgba(52,34,27,.35) 70%,rgba(52,34,27,.15) 100%),linear-gradient(0deg,rgba(52,34,27,.85) 0%,rgba(52,34,27,.35) 60%,rgba(52,34,27,.1) 100%)}.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
 </style>
 <section class="hero" id="top">
-  <img class="bg" src="assets/img/hero.jpg" alt="Usměvavá mladá žena v podzimním parku">
+  <img class="bg" src="assets/img/hero-1200.webp" srcset="assets/img/hero-m.webp 900w, assets/img/hero-1200.webp 1200w, assets/img/hero-2000.webp 2000w" sizes="100vw" fetchpriority="high" alt="Usměvavá mladá žena v podzimním parku">
   <div class="wrap">
     <h1 class="pills" aria-label="Darujte vajíčko a splňte sen o rodině"><span>Darujte</span><span>vajíčko</span><span>a splňte sen</span></h1>
     <p class="lead">Pro některé páry je darované vajíčko jedinou cestou k vlastnímu miminku. Vy můžete být ta, díky které se jejich příběh začne psát.</p>
@@ -123,7 +125,7 @@ a{color:inherit}
 </style>
 <section class="why" id="proc">
   <div class="wrap">
-    <figure><img src="assets/img/feet.jpg" alt="Dlaně rodičů tvoří srdce kolem nožiček miminka"><figcaption>Malý krok pro vás, celý svět pro ně</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/feet.webp" alt="Dlaně rodičů tvoří srdce kolem nožiček miminka"><figcaption>Malý krok pro vás, celý svět pro ně</figcaption></figure>
     <div>
       <h2>Proč darovat vajíčko</h2>
       <p class="intro">Neplodnost se týká stále více párů. Když vlastní vajíčka opakovaně nefungují, je darování pro ženu často jedinou šancí otěhotnět. A vy u toho získáte víc, než byste čekala.</p>
@@ -268,7 +270,7 @@ a{color:inherit}
 </style>
 <section class="story">
   <div class="wrap">
-    <figure><img src="assets/img/couple.jpg" alt="Těhotná žena v objetí partnera na letní louce"><small>Ilustrační foto</small></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/couple.webp" alt="Těhotná žena v objetí partnera na letní louce"><small>Ilustrační foto</small></figure>
     <div>
       <h2>Za každým darem je příběh</h2>
       <p class="lead-s">Radka a Honza se o miminko snažili sedm let. Genetické vyšetření ukázalo, že Radka je přenašečkou závažného onemocnění.</p>
@@ -303,8 +305,8 @@ a{color:inherit}
   <div class="wrap">
     <div class="head"><h2>Nebudete na to sama</h2><p>Od prvního telefonátu až po den odběru vás provází koordinátorka. Zavolejte nebo napište – rády vám vše vysvětlí.</p></div>
     <div class="cgrid">
-      <article class="cc"><div class="cph"><img src="assets/img/p-kucerova.jpg" alt="Petra Kučerová"></div><div><h3>Petra Kučerová</h3><span class="role">koordinátorka dárcovského programu</span><p>Zodpoví vaše první otázky, domluví vstupní návštěvu a pohlídá, abyste v každém kroku věděla, co vás čeká.</p><span class="ct"><a class="tel" href="tel:+420725005218">+420 725 005 218</a><a class="mail" href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a></span></div></article>
-      <article class="cc"><div class="cph"><img src="assets/img/p-rakova.jpg" alt="Ing. Anna Raková"></div><div><h3>Ing. Anna Raková</h3><span class="role">koordinátorka dárcovského programu</span><p>Pomůže vám s termíny vyšetření i stimulace a je na telefonu, kdykoli si během programu nebudete jistá.</p><span class="ct"><a class="tel" href="tel:+420720802024">+420 720 802 024</a><a class="mail" href="mailto:anna.rakova@ivfzlin.cz">anna.rakova@ivfzlin.cz</a></span></div></article>
+      <article class="cc"><div class="cph"><img loading="lazy" decoding="async" src="assets/img/p-kucerova.webp" alt="Petra Kučerová"></div><div><h3>Petra Kučerová</h3><span class="role">koordinátorka dárcovského programu</span><p>Zodpoví vaše první otázky, domluví vstupní návštěvu a pohlídá, abyste v každém kroku věděla, co vás čeká.</p><span class="ct"><a class="tel" href="tel:+420725005218">+420 725 005 218</a><a class="mail" href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a></span></div></article>
+      <article class="cc"><div class="cph"><img loading="lazy" decoding="async" src="assets/img/p-rakova.webp" alt="Ing. Anna Raková"></div><div><h3>Ing. Anna Raková</h3><span class="role">koordinátorka dárcovského programu</span><p>Pomůže vám s termíny vyšetření i stimulace a je na telefonu, kdykoli si během programu nebudete jistá.</p><span class="ct"><a class="tel" href="tel:+420720802024">+420 720 802 024</a><a class="mail" href="mailto:anna.rakova@ivfzlin.cz">anna.rakova@ivfzlin.cz</a></span></div></article>
     </div>
   </div>
 </section>
@@ -344,14 +346,14 @@ a{color:inherit}
         <div class="nums"><div><b>od roku 2000</b><span>pomáháme párům</span></div><div><b>3 000+</b><span>párů s pomocí dárkyň</span></div></div>
         <div class="badges"><span>ISO 9001</span><span>ČSN EN ISO 15189</span><span>Anonymní dárcovství</span></div>
       </div>
-      <figure class="bld"><div class="ph"><img src="assets/img/building.jpg" alt="Budova kliniky IVF Zlín, U Lomu 638"></div><figcaption>Klinika IVF Zlín, U Lomu 638, Zlín</figcaption></figure>
+      <figure class="bld"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/building.webp" alt="Budova kliniky IVF Zlín, U Lomu 638"></div><figcaption>Klinika IVF Zlín, U Lomu 638, Zlín</figcaption></figure>
     </div>
     <h3 class="sub">Lékaři dárcovského programu</h3>
     <div class="docs">
-      <div class="doc"><div class="ph"><img src="assets/img/p-rumpik.jpg" alt="MUDr. David Rumpík, Ph.D."></div><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
-      <div class="doc"><div class="ph"><img src="assets/img/p-krenek.jpg" alt="MUDr. Ondřej Křenek"></div><b>MUDr. Ondřej Křenek</b><span>primář, specialista IVF</span></div>
-      <div class="doc"><div class="ph"><img src="assets/img/p-chovanec.jpg" alt="MUDr. Stanislav Los Chovanec"></div><b>MUDr. Stanislav Los Chovanec</b><span>specialista IVF</span></div>
-      <div class="doc"><div class="ph"><img src="assets/img/p-krupkova.jpg" alt="MUDr. Soňa Krupková"></div><b>MUDr. Soňa Krupková</b><span>specialistka IVF</span></div>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-rumpik.webp" alt="MUDr. David Rumpík, Ph.D."></div><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-krenek.webp" alt="MUDr. Ondřej Křenek"></div><b>MUDr. Ondřej Křenek</b><span>primář, specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-chovanec.webp" alt="MUDr. Stanislav Los Chovanec"></div><b>MUDr. Stanislav Los Chovanec</b><span>specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-krupkova.webp" alt="MUDr. Soňa Krupková"></div><b>MUDr. Soňa Krupková</b><span>specialistka IVF</span></div>
     </div>
     <p class="also">Klinika navazuje na práci prof. MUDr. Ladislava Pilky, CSc., průkopníka asistované reprodukce v Česku. Spoluzakladatelkou kliniky je MUDr. Taťána Rumpíková, Ph.D. V týmu dále pracují MUDr. Jarmila Štochlová a MUDr. Eva Karabcová.</p>
   </div>
@@ -486,10 +488,10 @@ a{color:inherit}
       <p>Darování vajíček vedeme na klinice IVF Zlín už přes deset let. O každou dárkyni se staráme s respektem, diskrétně a pod dohledem zkušených lékařů.</p>
       <div class="acts"><a href="#prihlaska" class="btn cta">Chci se stát dárkyní</a><a href="#kontakt" class="btn line">Kontakt na koordinátorky</a></div>
     </div>
-    <figure><img src="assets/img/rumpik-cut.webp" alt="MUDr. David Rumpík, Ph.D."><figcaption><b>MUDr. David Rumpík, Ph.D.</b><span>IVF specialista<br>ředitel kliniky</span></figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/rumpik-cut.webp" alt="MUDr. David Rumpík, Ph.D."><figcaption><b>MUDr. David Rumpík, Ph.D.</b><span>IVF specialista<br>ředitel kliniky</span></figcaption></figure>
   </div></div>
   <div class="wrap">
-    <div><img class="lg" src="assets/img/logo-rose.png" alt="IVF Zlín"><p>Dárcovský program kliniky IVF Zlín.<br>Pomáháme plnit sny o rodině už 25 let.</p></div>
+    <div><img loading="lazy" decoding="async" class="lg" src="assets/img/logo-rose.webp" alt="IVF Zlín"><p>Dárcovský program kliniky IVF Zlín.<br>Pomáháme plnit sny o rodině už 25 let.</p></div>
     <div><h3>Adresa</h3><p>IVF Zlín<br>U Lomu 638<br>760 01 Zlín</p></div>
     <div><h3>Kontakt</h3><p><a href="tel:+420725005218">+420 725 005 218</a><br><a href="tel:+420720802024">+420 720 802 024</a><br><a href="mailto:petra.kucerova@ivfzlin.cz">petra.kucerova@ivfzlin.cz</a><br><a href="mailto:anna.rakova@ivfzlin.cz">anna.rakova@ivfzlin.cz</a></p></div>
     <div><h3>Odkazy</h3><p><a href="#podminky">Podmínky</a><br><a href="#prubeh">Jak to probíhá</a><br><a href="#otazky">Časté otázky</a><br><a href="#gdpr" data-gdpr>Ochrana osobních údajů</a><br><a href="https://www.ivfzlin.cz">ivfzlin.cz</a></p></div>

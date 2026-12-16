@@ -4,7 +4,7 @@ Návrh nové microsite dárcovského programu kliniky IVF Zlín (herman2 studio)
 
 - `index.html` – microsite (jedna stránka, desktop + mobil)
 - `bannery/` – bannery 300×250, 300×600, 970×250 a 1080×1080
-- `assets/img` – fotky a logo
+- `assets/img` – fotky a logo (WebP, optimalizované)
 - `assets/fonts` – ABC Favorit
 
 ## Písmo ABC Favorit
