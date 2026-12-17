@@ -1,6 +1,7 @@
 User-agent: *
 Crawl-delay: 3
 Disallow: /odeslat.php
+Disallow: /bannery/
 Disallow: /*?utm_
 Disallow: /*&utm_
 Disallow: /*?fbclid=

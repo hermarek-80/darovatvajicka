@@ -46,8 +46,21 @@ location = /jak-darovat        { return 301 /#prubeh; }
 location = /nejcastejsi-otazky { return 301 /#otazky; }
 location = /darcovstvi-na-ivf  { return 301 /#tym; }
 location = /chci-darovat       { return 301 /#prihlaska; }
-location ~ ^/(zpracovani-osobnich-udaju|ochrana-osobnich-udaju|24851)/?$ { return 301 /ochrana-osobnich-udaju.html; }
+location = /dotaznik-pro-darkyne-vajicek { return 301 /#prihlaska; }
+if ($request_uri ~* "^/index\.(html?|php)") { return 301 /; }
+error_page 404 /404.html;
+location ~ ^/(zpracovani-osobnich-udaju|24851)/?$ { return 301 /ochrana-osobnich-udaju; }
+location / { try_files $uri $uri.html $uri/ =404; }
 location ~ ^/(ostatni|mapa-webu|ochrana-autorskeho-dila|prohlaseni-o-pristupnosti|pridani-prispevku-do-diskuze|cookies)/?$ { return 301 /; }
 ```
 
 - **GitHub Pages / statický hosting bez serverových pravidel:** složky se starými názvy (`podminky/`, `chci-darovat/` …) obsahují stránku, která okamžitě přesměruje. Není to „pravý“ 301, ale Google ho díky canonical odkazu pochopí. Na Apache/Nginx mají přednost pravidla výše.
+
+## Search Console, Seznam Webmaster a měření
+
+- **Google Tag Manager `GTM-MX56HLQ`** (stejný kontejner jako na starém webu) je na všech stránkách: úvod, ochrana osobních údajů, děkovací stránka i 404. Skript je v `<head>`, `noscript` hned za `<body>`.
+- **Konverze:** po odeslání přihlášky se otevře `/podekovani`. Trigger v GTM (Google Ads, Sklik, Meta): *Page View – Page Path equals /podekovani*. Na starém webu to byla stejná adresa, takže stávající trigger dál funguje.
+- **Search Console:** starý web nemá ověřovací meta tag, ověření je tedy přes DNS, GTM nebo Google Analytics a s novým webem zůstane platné (doména i GTM kontejner se nemění). Kdyby bylo ověřené HTML souborem `googleXXXX.html` v kořeni starého webu, je potřeba ho před přepnutím zkopírovat i sem. V `index.html` je připravené zakomentované místo pro meta tag `google-site-verification` a `seznam-wmt`.
+- **Po spuštění:** v Search Console odeslat `sitemap.xml`, přes „Kontrola URL“ požádat o indexaci úvodu a ve zprávě Stránky sledovat přesměrování (301 jsou v pořádku) a chyby 404.
+- Neexistující adresy vracejí skutečný kód **404** se stránkou `404.html` (odkaz na úvod a přihlášku), nikoli úvodní stránku. Google je tak správně vyřadí a nevzniká „soft 404“.
+- Stránka `/bannery/` je jen interní náhled: `noindex` a zakázaná v `robots.txt`.
