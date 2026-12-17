@@ -103,7 +103,8 @@ a{color:inherit}
 .chip{position:absolute;right:24px;bottom:72px;min-width:280px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 26px;max-width:260px}
 .chip b{display:block;white-space:nowrap;font-size:34px;font-weight:500;line-height:1.05}
 .chip small{font-size:14px;opacity:.9}
-@media(max-width:820px){.hero img.bg{object-position:74% 0%}.hero::before{background:linear-gradient(90deg,rgba(52,34,27,.75) 0%,rgba(52,34,27,.35) 70%,rgba(52,34,27,.15) 100%),linear-gradient(0deg,rgba(52,34,27,.85) 0%,rgba(52,34,27,.35) 60%,rgba(52,34,27,.1) 100%)}.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
+@media(max-width:820px){.chip{position:static;margin-top:28px;max-width:none;display:inline-block}.pills span:nth-child(2){margin-left:.6em}.pills span:nth-child(3){margin-left:.2em}}
+@media(max-width:820px){.hero{display:block;min-height:0}.hero img.bg{height:min(112vw,480px);bottom:auto;object-position:60% 0%}.hero::before{background:linear-gradient(180deg,rgba(52,34,27,.15) 0,rgba(52,34,27,0) 30%,rgba(52,34,27,0) calc(64px + min(112vw,480px)*.5),rgba(58,42,35,.85) calc(64px + min(112vw,480px)*.82),#3a2a23 calc(64px + min(112vw,480px)))}.hero .wrap{padding-top:calc(64px + min(112vw,480px)*.6);padding-bottom:56px}}
 </style>
 <section class="hero" id="top">
   <img class="bg" src="assets/img/hero2-1200.webp" srcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" sizes="100vw" fetchpriority="high" alt="Žena v hořčicovém svetru se v podzimním parku tiskne ke stromu">
@@ -419,7 +420,7 @@ a{color:inherit}
 .join form{background:var(--cream);color:var(--ink);border-radius:36px;padding:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .join label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--brown);grid-column:span 3}
 .join label.s2{grid-column:span 2}.join label.s4{grid-column:span 4}.join label.s6{grid-column:1/-1}
-.join input[type=text],.join input[type=email],.join input[type=tel],.join input[type=date],.join input[type=number]{height:54px;border-radius:18px;border:2px solid #dccfc2;background:#fff;padding:0 16px;font:400 16px Fav,sans-serif;color:var(--ink);width:100%}
+.join input[type=text],.join input[type=email],.join input[type=tel],.join input[type=date],.join input[type=number]{height:54px;border-radius:18px;border:2px solid #dccfc2;background:#fff;padding:0 16px;font:400 16px Fav,sans-serif;color:var(--ink);width:100%;min-width:0;max-width:100%}.join input::placeholder{color:#b3a196}
 .join input:focus{border-color:var(--rose);outline:none}
 .join fieldset{grid-column:1/-1;border:0;margin:0;padding:0}
 .join legend{font-size:14px;font-weight:500;color:var(--brown);margin-bottom:10px;padding:0}
@@ -451,7 +452,7 @@ a{color:inherit}
     </div>
     <form id="form" novalidate>
       <label class="s6">Jméno a příjmení *<input type="text" name="jmeno" required autocomplete="name"></label>
-      <label class="s4">Datum narození *<input type="date" name="narozeni" id="dob" required></label>
+      <label class="s4">Datum narození *<input type="text" name="narozeni" id="dob" inputmode="numeric" autocomplete="bday" placeholder="např. 15. 4. 1998" pattern="\s*\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{4}\s*" title="Zadejte datum ve tvaru den. měsíc. rok, např. 15. 4. 1998" required></label>
       <label class="s2">Věk *<input type="number" name="vek" id="vek" min="15" max="60" required inputmode="numeric"></label>
       <label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
       <label>Telefon *<input type="tel" name="telefon" required autocomplete="tel"></label>
@@ -604,7 +605,7 @@ const check=()=>{
 const src=['Kamarádka','Z předchozí zkušenosti','Od lékaře','Facebook','Instagram','Reklama na internetu','Rádio','Časopis','Letáček / plakát','Ostatní'];
 $('zdroj').innerHTML=src.map((s,i)=>`<label><input type="checkbox" name="zdroj[]" value="${s}"><span>${s}${s==='Ostatní'?':':''}</span></label>`).join('');
 $('zdroj').addEventListener('change',()=>$('other').classList.toggle('on',!!$('zdroj').querySelector('input[value="Ostatní"]:checked')));
-$('dob').addEventListener('change',()=>{const d=new Date($('dob').value);if(isNaN(d))return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;$('vek').value=a});
+$('dob').addEventListener('input',()=>{const m=$('dob').value.match(/^\s*(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})\s*$/);if(!m)return;const d=new Date(+m[3],m[2]-1,+m[1]);if(isNaN(d)||d.getMonth()!==m[2]-1)return;const n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;if(a>0&&a<100)$('vek').value=a});
 const dlg=$('gdpr');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gdpr]');if(a){e.preventDefault();try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}});
 $('gdx').addEventListener('click',()=>dlg.close());
