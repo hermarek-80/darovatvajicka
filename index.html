@@ -99,7 +99,7 @@ body.menu-open{overflow:hidden}}
       <li><a href="#tym">Náš tým</a></li>
       <li><a href="#otazky">Otázky</a></li>
       <li><a href="#prihlaska">Přihláška</a></li>
-      <li class="mcta"><a href="#prihlaska" class="btn cta">Chci darovat</a><p>Raději zavoláte? <a href="tel:+420725005218">+420 725 005 218</a></p></li>
+      <li class="mcta"><a href="#prihlaska" class="btn cta">Chci darovat</a><p>Raději zavoláte? <a href="tel:+420725005218">+420 725 005 218</a></p></li>
     </ul>
     <a href="#prihlaska" class="btn cta">Chci darovat</a>
     <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -154,8 +154,8 @@ body.menu-open{overflow:hidden}}
 <section class="facts" aria-label="Klinika v číslech">
   <div class="wrap">
     <div><b data-to="8000" data-suf="+">8 000+</b><span>dětí se narodilo s&nbsp;naší pomocí</span></div>
-    <div><b data-to="25" data-suf=" let">25 let</b><span>v reprodukční medicíně</span></div>
-    <div><b data-to="10" data-suf="+ let">10+ let</b><span>vedeme dárcovský program</span></div>
+    <div><b data-to="25" data-suf="+ let">25+ let</b><span>v reprodukční medicíně</span></div>
+    <div><b data-to="20" data-suf="+ let">20+ let</b><span>vedeme dárcovský program</span></div>
   </div>
 </section>
 
@@ -223,14 +223,14 @@ body.menu-open{overflow:hidden}}
       <h2>Můžu se stát dárkyní?</h2>
       <p class="intro">Dárkyní se může stát zdravá žena, která splňuje několik základních podmínek. O konečné vhodnosti vždy rozhoduje lékař.</p>
       <ul class="checks">
-        <li>Je vám 18 až 33 let</li>
-        <li>Vaše BMI je nejvýše 30</li>
-        <li>Jste fyzicky i psychicky zdravá</li>
-        <li>Nejste těhotná a nekojíte</li>
-        <li>V rodině se nevyskytují závažná genetická ani psychická onemocnění</li>
-        <li>Pravidelně nepijete alkohol a neužíváte návykové látky</li>
-        <li>Neužíváte léky předepsané psychiatrem</li>
-        <li>Úspěšně projdete vstupními vyšetřeními na klinice</li>
+        <li>Je vám 18 až 33 let.</li>
+        <li>Vaše BMI nepřesahuje hodnotu 30.</li>
+        <li>Jste v dobrém fyzickém i psychickém zdravotním stavu.</li>
+        <li>Aktuálně nejste těhotná ani nekojíte.</li>
+        <li>Vaše rodinná anamnéza splňuje podmínky dárcovského programu s ohledem na genetická a duševní onemocnění.</li>
+        <li>Pravidelně nekonzumujete alkohol ani neužíváte jiné návykové látky.</li>
+        <li>Neužíváte léky předepsané psychiatrem.</li>
+        <li>Úspěšně absolvujete potřebná lékařská vyšetření na naší klinice.</li>
       </ul>
     </div>
     <div class="tester">
@@ -289,6 +289,7 @@ body.menu-open{overflow:hidden}}
 .money li b{display:block;font-weight:500;font-size:19px;margin-bottom:2px}
 .money li span{opacity:.8;font-size:15px}
 .money::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border:2px solid rgba(178,124,116,.5);border-radius:50%}
+@media(max-width:820px){.money::after{display:none}}
 @media(max-width:900px){.money{padding:80px 0}.money .wrap{grid-template-columns:1fr;gap:40px}}
 </style>
 <section class="money" id="kompenzace">
@@ -296,6 +297,7 @@ body.menu-open{overflow:hidden}}
     <div>
       <p class="big"><small>Kompenzace výdajů</small>až 40&nbsp;000&nbsp;Kč</p>
       <p>Zákon nedovoluje za darování platit. Klinika vám ale proplatí výdaje spojené s darováním a čas, který mu věnujete.</p>
+      <p>Zahrnuje finanční kompenzaci ve výši 37&nbsp;000&nbsp;Kč a voucher v hodnotě 3&nbsp;000&nbsp;Kč.</p>
     </div>
     <ul>
       <li><b>Vyplaceno v den odběru</b><span>Peníze dostanete hned, nemusíte na nic čekat.</span></li>
@@ -373,7 +375,7 @@ body.menu-open{overflow:hidden}}
 .about .bld{margin:0}
 .about .bld img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:48% 55%}
 .about .bld figcaption{font-size:14px;color:#8a7266;margin-top:10px}
-.about .nums{display:flex;gap:36px;margin:28px 0 0;flex-wrap:wrap}
+.about .nums{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0 0;max-width:520px}.about .nums span{display:block;margin-top:6px;line-height:1.35}
 .about .nums b{display:block;font-size:40px;font-weight:500;color:var(--brown);line-height:1}
 .about .nums span{font-size:14px;color:#6a5146}
 .about h3.sub{font-size:28px;color:var(--brown);margin-bottom:28px}
@@ -385,6 +387,7 @@ body.menu-open{overflow:hidden}}
 .bld .ph{border-radius:32px;overflow:hidden}
 .doc b{display:block;font-weight:500;color:var(--brown);font-size:18px;line-height:1.25}
 .doc span{font-size:14px;color:#8a7266}
+.about .subp{max-width:760px;margin:-12px 0 32px;color:#6a5146}
 .about .also{margin-top:32px;color:#6a5146;font-size:15px;max-width:760px}
 @media(max-width:980px){.about{padding:80px 0 32px}.about .top{grid-template-columns:1fr;gap:32px;margin-bottom:56px}.docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 </style>
@@ -393,16 +396,18 @@ body.menu-open{overflow:hidden}}
     <div class="top">
       <div>
         <h2>Klinika, které můžete věřit</h2>
-        <p>Klinika reprodukční medicíny a gynekologie Zlín pomáhá párům od roku 2000. Specializujeme se na diagnostiku a léčbu neplodnosti – od IVF s vlastními i darovanými vajíčky přes metody ICSI a PICSI až po genetické vyšetření embryí a zamrazování vajíček, spermií a embryí.</p>
-        <p>Kvalitu potvrzujeme certifikací ISO 9001 (od roku 2003) a akreditací laboratoří podle ČSN EN ISO 15189.</p>
-        <div class="nums"><div><b>od roku 2000</b><span>pomáháme párům</span></div><div><b>3 000+</b><span>párů s pomocí dárkyň</span></div></div>
-        <div class="badges"><span>ISO 9001</span><span>ČSN EN ISO 15189</span><span>Anonymní dárcovství</span></div>
+        <p>Darování vajíček je osobní rozhodnutí. Proto je důležité vědět, komu svěřujete své zdraví.</p>
+        <p>Na klinice IVF Zlín pomáháme plnit sny o rodině již od roku 2000. Máme dlouholeté zkušenosti s dárcovským programem a zakládáme si na odborné péči, diskrétnosti a individuálním přístupu ke každé dárkyni.</p>
+        <p>Od první konzultace až po samotný odběr vajíček vás bude provázet zkušený tým lékařů, sestřiček a koordinátorek.</p>
+        <div class="nums"><div><b>25+ let</b><span>zkušeností v reprodukční medicíně</span></div><div><b>3 000+</b><span>párů, kterým jsme pomohli díky dárkyním</span></div></div>
+        <div class="badges"><span>Anonymní a diskrétní dárcovství</span><span>Individuální péče a podpora</span><span>Certifikované zdravotnické pracoviště</span></div>
       </div>
       <figure class="bld"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/building.webp" alt="Budova kliniky IVF Zlín, U Lomu 638"></div><figcaption>Klinika IVF Zlín, U Lomu 638, Zlín</figcaption></figure>
     </div>
-    <h3 class="sub">Lékaři dárcovského programu</h3>
+    <h3 class="sub">Lékaři, kteří se o vás postarají</h3>
+    <p class="subp">Po celou dobu dárcovského programu budete v péči zkušených specialistů. Naši lékaři vám vše srozumitelně vysvětlí, zodpoví vaše otázky a budou vám oporou v každé fázi darování.</p>
     <div class="docs">
-      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-rumpik.webp" alt="MUDr. David Rumpík, Ph.D."></div><b>MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-rumpik.webp" alt="Prim. MUDr. David Rumpík, Ph.D."></div><b>Prim. MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky, specialista IVF</span></div>
       <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-krenek.webp" alt="MUDr. Ondřej Křenek"></div><b>MUDr. Ondřej Křenek</b><span>primář, specialista IVF</span></div>
       <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-chovanec.webp" alt="MUDr. Stanislav Los Chovanec"></div><b>MUDr. Stanislav Los Chovanec</b><span>specialista IVF</span></div>
       <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="assets/img/p-krupkova.webp" alt="MUDr. Soňa Krupková"></div><b>MUDr. Soňa Krupková</b><span>specialistka IVF</span></div>
@@ -475,14 +480,11 @@ body.menu-open{overflow:hidden}}
     </div>
     <form id="form" novalidate>
       <label class="s6">Jméno a příjmení *<input type="text" name="jmeno" required autocomplete="name"></label>
-      <label class="s4">Datum narození *<input type="text" name="narozeni" id="dob" inputmode="numeric" autocomplete="bday" placeholder="např. 15. 4. 1998" pattern="\s*\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{4}\s*" title="Zadejte datum ve tvaru den. měsíc. rok, např. 15. 4. 1998" required></label>
+      <label class="s2">Datum narození *<input type="text" name="narozeni" id="dob" inputmode="numeric" autocomplete="bday" placeholder="např. 15. 4. 1998" pattern="\s*\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{4}\s*" title="Zadejte datum ve tvaru den. měsíc. rok, např. 15. 4. 1998" required></label>
       <label class="s2">Věk *<input type="number" name="vek" id="vek" min="15" max="60" required inputmode="numeric"></label>
+      <label class="s2">Město *<input type="text" name="mesto" required autocomplete="address-level2"></label>
       <label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
       <label>Telefon *<input type="tel" name="telefon" required autocomplete="tel"></label>
-      <p class="sec">Adresa</p>
-      <label class="s2">Město *<input type="text" name="mesto" required autocomplete="address-level2"></label>
-      <label class="s2">Ulice a číslo *<input type="text" name="ulice" required autocomplete="street-address"></label>
-      <label class="s2">PSČ *<input type="text" name="psc" required inputmode="numeric" autocomplete="postal-code"></label>
       <p class="sec">Pár otázek</p>
       <fieldset><legend>Už jste darovala vajíčka? *</legend><div class="opts">
         <label><input type="radio" name="darovala" value="nase" required><span>Ano – na naší klinice</span></label>
@@ -537,10 +539,10 @@ body.menu-open{overflow:hidden}}
   <div class="dr"><div class="wrap">
     <div class="txt">
       <h2>Ozvěte se nám, rádi vás uvidíme</h2>
-      <p>Darování vajíček vedeme na klinice IVF Zlín už přes deset let. O každou dárkyni se staráme s respektem, diskrétně a pod dohledem zkušených lékařů.</p>
+      <p>Darování vajíček vedeme na klinice IVF Zlín už přes dvacet let. O každou dárkyni se staráme s respektem, diskrétně a pod dohledem zkušených lékařů.</p>
       <div class="acts"><a href="#prihlaska" class="btn cta">Chci se stát dárkyní</a><a href="#kontakt" class="btn line">Kontakt na koordinátorky</a></div>
     </div>
-    <figure><img loading="lazy" decoding="async" src="assets/img/rumpik-cut.webp" alt="MUDr. David Rumpík, Ph.D."><figcaption><b>MUDr. David Rumpík, Ph.D.</b><span>IVF specialista<br>ředitel kliniky</span></figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/rumpik-cut.webp" alt="Prim. MUDr. David Rumpík, Ph.D."><figcaption><b>Prim. MUDr. David Rumpík, Ph.D.</b><span>ředitel kliniky<br>IVF specialista</span></figcaption></figure>
   </div></div>
   <div class="wrap">
     <div><img loading="lazy" decoding="async" class="lg" src="assets/img/logo-rose.webp" alt="IVF Zlín"><p>Dárcovský program kliniky IVF Zlín.<br>Pomáháme plnit sny o rodině už 25 let.</p></div>
@@ -569,7 +571,7 @@ dialog.gd::backdrop{background:rgba(58,42,35,.6);backdrop-filter:blur(4px)}
 <h3>Správce údajů</h3>
 <p>IVF Czech Republic s. r. o., IČO 255 94 575, Grohova 117/21, 602 00 Brno, zapsaná u Krajského soudu v Brně, oddíl C, vložka 36412.</p>
 <h3>Jaké údaje zpracováváme</h3>
-<ul><li>Údaje z formuláře: jméno, datum narození, kontakt (telefon, e-mail), adresu a odpovědi na otázky v přihlášce.</li><li>Údaje o návštěvě webu (cookies): např. IP adresu, typ prohlížeče a délku návštěvy. Web používá Google Analytics.</li></ul>
+<ul><li>Údaje z formuláře: jméno, datum narození, kontakt (telefon, e-mail), město bydliště a odpovědi na otázky v přihlášce.</li><li>Údaje o návštěvě webu (cookies): např. IP adresu, typ prohlížeče a délku návštěvy. Web používá Google Analytics.</li></ul>
 <h3>Proč je zpracováváme</h3>
 <p>Abychom vás mohli kontaktovat, vysvětlit vám průběh darování a domluvit první návštěvu. Údaje o návštěvě webu slouží ke zlepšování stránek. Marketingové cookies používáme jen s vaším souhlasem.</p>
 <h3>Jak dlouho</h3>

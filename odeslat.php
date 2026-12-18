@@ -31,7 +31,7 @@ if (val('antispam') !== '30') fail('Opište prosím správně číslo 30.');
 session_start();
 if (!empty($_SESSION['last']) && time() - $_SESSION['last'] < 30) fail('Přihlášku jste právě odeslala, zkuste to prosím za chvíli.', 429);
 
-$povinne = ['jmeno', 'narozeni', 'vek', 'email', 'telefon', 'mesto', 'ulice', 'psc', 'darovala', 'kojeni'];
+$povinne = ['jmeno', 'narozeni', 'vek', 'email', 'telefon', 'mesto', 'darovala', 'kojeni'];
 foreach ($povinne as $k) if (val($k) === '') fail('Vyplňte prosím všechna povinná pole.');
 if (!filter_var(val('email'), FILTER_VALIDATE_EMAIL)) fail('Zkontrolujte prosím e-mail.');
 if (empty($_POST['souhlas'])) fail('Potvrďte prosím souhlas se zpracováním osobních údajů.');
@@ -49,7 +49,7 @@ $radky = [
     'Věk'                       => val('vek'),
     'E-mail'                    => val('email'),
     'Telefon'                   => val('telefon'),
-    'Adresa'                    => val('ulice') . ', ' . val('psc') . ' ' . val('mesto'),
+    'Město'                     => val('mesto'),
     'Už darovala vajíčka'       => $darovala,
     'Kojí aktuálně'             => val('kojeni') === 'ano' ? 'Ano' : 'Ne',
     'Jak se o nás dozvěděla'    => implode(', ', $zdroj),
