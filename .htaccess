@@ -3,9 +3,10 @@
 
 RewriteEngine On
 
-# Vždy HTTPS a www
+# Vždy HTTPS a www.darovatvajicka.cz
+# (zachytí i darovatvajicka.cz bez www a doménu s pomlčkou darovat-vajicka.cz, pokud míří na stejný hosting)
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteCond %{HTTP_HOST} !^www\.darovatvajicka\.cz$ [NC]
 RewriteRule ^(.*)$ https://www.darovatvajicka.cz/$1 [R=301,L]
 
 # Staré podstránky -> sekce na úvodní stránce
