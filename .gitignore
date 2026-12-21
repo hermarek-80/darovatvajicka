@@ -1,1 +1,9 @@
 .DS_Store
+# Citlivá a provozní data – jen na serveru, nikdy do Gitu
+data/heslo.json
+data/nastaveni-hesla-kod.txt
+data/prihlaseni-pokusy.json
+data/zalohy/
+data/prihlasky/
+data/*.tmp
+assets/img/u/*.webp

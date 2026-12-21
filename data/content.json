@@ -1,0 +1,294 @@
+{
+    "hero": {
+        "pill1": "Darujte",
+        "pill2": "vajíčko",
+        "pill3": "a splňte sen",
+        "lead": "Pro některé páry je darované vajíčko jedinou cestou k vlastnímu miminku. Vy můžete být ta, díky které se jejich příběh začne psát.",
+        "cta1": "Chci se stát dárkyní",
+        "cta2": "Můžu darovat?",
+        "chip_big": "až 40 000 Kč",
+        "chip_small": "kompenzace výdajů spojených s darováním"
+    },
+    "facts": [
+        {
+            "num": 8000,
+            "suf": "+",
+            "label": "dětí se narodilo s naší pomocí"
+        },
+        {
+            "num": 25,
+            "suf": "+ let",
+            "label": "v reprodukční medicíně"
+        },
+        {
+            "num": 20,
+            "suf": "+ let",
+            "label": "vedeme dárcovský program"
+        }
+    ],
+    "why": {
+        "title": "Proč darovat vajíčko",
+        "intro": "Neplodnost se týká stále více párů. Když vlastní vajíčka opakovaně nefungují, je darování pro ženu často jedinou šancí otěhotnět. A vy u toho získáte víc, než byste čekala.",
+        "caption": "Malý krok pro vás, celý svět pro ně",
+        "items": [
+            {
+                "icon": "srdce",
+                "title": "Pomůžete splnit sen o rodině",
+                "text": "Díky vám může žena prožít těhotenství a porodit vlastní dítě."
+            },
+            {
+                "icon": "plus",
+                "title": "Dozvíte se víc o svém zdraví",
+                "text": "Zdarma projdete gynekologickým vyšetřením, testy reprodukčního zdraví i vyšetřením na pohlavní choroby."
+            },
+            {
+                "icon": "dna",
+                "title": "Poznáte svou genetiku",
+                "text": "Genetické testy ukážou, zda nejste přenašečkou dědičných onemocnění. Hodí se to i pro vaše budoucí plánování rodiny."
+            },
+            {
+                "icon": "zamek",
+                "title": "Anonymně a pod dohledem lékařů",
+                "text": "Darování je legální, dobrovolné a zcela anonymní. Celým procesem vás provede zkušený tým."
+            },
+            {
+                "icon": "penize",
+                "title": "Kompenzace až 40 000 Kč",
+                "text": "Darování je bezplatné, ale proplatíme vám výdaje a čas, který mu věnujete."
+            }
+        ]
+    },
+    "can": {
+        "title": "Můžu se stát dárkyní?",
+        "intro": "Dárkyní se může stát zdravá žena, která splňuje několik základních podmínek. O konečné vhodnosti vždy rozhoduje lékař.",
+        "items": [
+            "Je vám 18 až 33 let.",
+            "Vaše BMI nepřesahuje hodnotu 30.",
+            "Jste v dobrém fyzickém i psychickém zdravotním stavu.",
+            "Aktuálně nejste těhotná ani nekojíte.",
+            "Vaše rodinná anamnéza splňuje podmínky dárcovského programu s ohledem na genetická a duševní onemocnění.",
+            "Pravidelně nekonzumujete alkohol ani neužíváte jiné návykové látky.",
+            "Neužíváte léky předepsané psychiatrem.",
+            "Úspěšně absolvujete potřebná lékařská vyšetření na naší klinice."
+        ],
+        "tester_title": "Rychlá kontrola za 10 vteřin",
+        "tester_text": "Zadejte věk, výšku a váhu a hned uvidíte, jestli splňujete základní podmínky.",
+        "note": "Výpočet je orientační. Pokud si nejste jistá, ozvěte se koordinátorkám – rády vám poradí.",
+        "age_min": 18,
+        "age_max": 33,
+        "bmi_max": 30
+    },
+    "steps": {
+        "title": "Jak darování probíhá",
+        "intro": "Od prvního kontaktu až po odběr vás provází koordinátorka. Na každém kroku víte, co vás čeká.",
+        "items": [
+            {
+                "title": "Vyplníte dotazník",
+                "text": "Krátký online formulář zabere pár minut. Nic vás nezavazuje."
+            },
+            {
+                "title": "Ozve se koordinátorka",
+                "text": "Vysvětlí vám celý postup, odpoví na otázky a domluví první návštěvu."
+            },
+            {
+                "title": "První návštěva",
+                "text": "Seznámíte se s lékařem a absolvujete odběr krve na hormonální, sérologické a genetické testy."
+            },
+            {
+                "title": "Zařazení do programu",
+                "text": "Když výsledky vyjdou dobře, zařadíme vás mezi dárkyně a čekáme na vhodnou příjemkyni."
+            },
+            {
+                "title": "Stimulace",
+                "text": "Necelé dva týdny si doma aplikujete hormonální injekce. Lékaři vás průběžně kontrolují na ultrazvuku."
+            },
+            {
+                "title": "Odběr vajíček",
+                "text": "Trvá asi 15 minut v krátké celkové anestezii. Po odpočinku jdete domů ještě týž den."
+            }
+        ],
+        "calm": [
+            "První kontakt je nezávazný",
+            "Rozhodnutí je vždy na vás",
+            "Zcela anonymní"
+        ]
+    },
+    "money": {
+        "label": "Kompenzace výdajů",
+        "big": "až 40 000 Kč",
+        "text1": "Zákon nedovoluje za darování platit. Klinika vám ale proplatí výdaje spojené s darováním a čas, který mu věnujete.",
+        "text2": "Zahrnuje finanční kompenzaci ve výši 37 000 Kč a voucher v hodnotě 3 000 Kč.",
+        "items": [
+            {
+                "title": "Vyplaceno v den odběru",
+                "text": "Peníze dostanete hned, nemusíte na nic čekat."
+            },
+            {
+                "title": "Vyšetření zdarma",
+                "text": "Hormonální, genetické i infekční testy hradí klinika."
+            },
+            {
+                "title": "Můžete darovat opakovaně",
+                "text": "Pokud jste na stimulaci reagovala dobře, můžete se zapojit znovu."
+            }
+        ]
+    },
+    "story": {
+        "title": "Za každým darem je příběh",
+        "lead": "Radka a Honza se o miminko snažili sedm let. Genetické vyšetření ukázalo, že Radka je přenašečkou závažného onemocnění.",
+        "quote": "Abychom se vyhnuli dalšímu možnému riziku, navštívili jsme kliniku asistované reprodukce ve Zlíně a podstoupili umělé oplodnění s použitím darovaných vajíček od anonymní dárkyně. Tato léčba byla úspěšná a za několik měsíců se nám narodila krásná holčička, které jsme dali jméno Nelinka. Ještě jedno embryo máme na klinice uschované, toho chceme co nejdříve využít a v brzké době se chystáme pořídit dalšího potomka.",
+        "who": "Radka (34) a Honza (36), pacienti IVF Zlín"
+    },
+    "coord": {
+        "title": "Nebudete na to sama",
+        "intro": "Od prvního telefonátu až po den odběru vás provází koordinátorka. Zavolejte nebo napište – rády vám vše vysvětlí.",
+        "people": [
+            {
+                "photo": "assets\/img\/p-kucerova.webp",
+                "name": "Petra Kučerová",
+                "role": "koordinátorka dárcovského programu",
+                "text": "Zodpoví vaše první otázky, domluví vstupní návštěvu a pohlídá, abyste v každém kroku věděla, co vás čeká.",
+                "phone": "+420 725 005 218",
+                "email": "petra.kucerova@ivfzlin.cz"
+            },
+            {
+                "photo": "assets\/img\/p-rakova.webp",
+                "name": "Ing. Anna Raková",
+                "role": "koordinátorka dárcovského programu",
+                "text": "Pomůže vám s termíny vyšetření i stimulace a je na telefonu, kdykoli si během programu nebudete jistá.",
+                "phone": "+420 720 802 024",
+                "email": "anna.rakova@ivfzlin.cz"
+            }
+        ]
+    },
+    "about": {
+        "title": "Klinika, které můžete věřit",
+        "paras": [
+            "Darování vajíček je osobní rozhodnutí. Proto je důležité vědět, komu svěřujete své zdraví.",
+            "Na klinice IVF Zlín pomáháme plnit sny o rodině již od roku 2000. Máme dlouholeté zkušenosti s dárcovským programem a zakládáme si na odborné péči, diskrétnosti a individuálním přístupu ke každé dárkyni.",
+            "Od první konzultace až po samotný odběr vajíček vás bude provázet zkušený tým lékařů, sestřiček a koordinátorek."
+        ],
+        "nums": [
+            {
+                "num": "25+ let",
+                "label": "zkušeností v reprodukční medicíně"
+            },
+            {
+                "num": "3 000+",
+                "label": "párů, kterým jsme pomohli díky dárkyním"
+            }
+        ],
+        "badges": [
+            "Anonymní a diskrétní dárcovství",
+            "Individuální péče a podpora",
+            "Certifikované zdravotnické pracoviště"
+        ],
+        "caption": "Klinika IVF Zlín, U Lomu 638, Zlín",
+        "docs_title": "Lékaři, kteří se o vás postarají",
+        "docs_intro": "Po celou dobu dárcovského programu budete v péči zkušených specialistů. Naši lékaři vám vše srozumitelně vysvětlí, zodpoví vaše otázky a budou vám oporou v každé fázi darování.",
+        "doctors": [
+            {
+                "photo": "assets\/img\/p-rumpik.webp",
+                "name": "Prim. MUDr. David Rumpík, Ph.D.",
+                "role": "ředitel kliniky, specialista IVF"
+            },
+            {
+                "photo": "assets\/img\/p-krenek.webp",
+                "name": "MUDr. Ondřej Křenek",
+                "role": "primář, specialista IVF"
+            },
+            {
+                "photo": "assets\/img\/p-chovanec.webp",
+                "name": "MUDr. Stanislav Los Chovanec",
+                "role": "specialista IVF"
+            },
+            {
+                "photo": "assets\/img\/p-krupkova.webp",
+                "name": "MUDr. Soňa Krupková",
+                "role": "specialistka IVF"
+            },
+            {
+                "photo": "assets\/img\/p-stochlova.webp",
+                "name": "MUDr. Jarmila Štochlová",
+                "role": "specialistka IVF"
+            },
+            {
+                "photo": "assets\/img\/p-karabcova.webp",
+                "name": "MUDr. Eva Karabcová",
+                "role": "specialistka IVF"
+            }
+        ],
+        "also": "Klinika navazuje na práci prof. MUDr. Ladislava Pilky, CSc., průkopníka asistované reprodukce v Česku. Spoluzakladatelkou kliniky je MUDr. Taťána Rumpíková, Ph.D."
+    },
+    "faq": {
+        "title": "Na co se nejčastěji ptáte",
+        "intro": "Nenašla jste odpověď? Napište nám přes formulář níže nebo zavolejte koordinátorce.",
+        "items": [
+            {
+                "q": "Proč je darování vajíček důležité?",
+                "a": "Neplodnost se týká stále více párů. Pro ženy, kterým vlastní vajíčka opakovaně nefungují, je darované vajíčko často jedinou možností, jak otěhotnět a prožít vlastní těhotenství."
+            },
+            {
+                "q": "Jak se stanu dárkyní?",
+                "a": "Stačí vám 18 až 33 let, alespoň středoškolské vzdělání a dobré zdraví. Začíná se konzultací s lékařem a odběrem krve. Hormonální antikoncepce registraci nebrání."
+            },
+            {
+                "q": "Může se stát, že mě nepřijmou?",
+                "a": "Ano. Důvodem mohou být výsledky vyšetření nebo nízká zásoba vajíček. Lékař vám vždy vysvětlí, proč se tak rozhodl."
+            },
+            {
+                "q": "Dostanu za darování odměnu?",
+                "a": "Platit za darování zákon nedovoluje. Klinika vám ale proplatí výdaje spojené s darováním až do výše 40 000 Kč, a to v den odběru. Všechna vyšetření máte zdarma."
+            },
+            {
+                "q": "Co je stimulace a má nějaká rizika?",
+                "a": "Necelé dva týdny si sama aplikujete hormonální injekce a docházíte na ultrazvukové kontroly. Komplikace jsou vzácné – může jít o zarudnutí či bolest v místě vpichu, výjimečně o hyperstimulační syndrom."
+            },
+            {
+                "q": "Bolí odběr a co následuje?",
+                "a": "Odběr probíhá v krátké celkové anestezii, trvá asi 15 minut a provádí se tenkou jehlou. Poté si odpočinete pod dohledem a ještě týž den odcházíte domů v doprovodu dospělé osoby. Mírné křeče nebo výkyvy nálad jsou běžné a rychle odezní."
+            },
+            {
+                "q": "Můžu darovat vícekrát?",
+                "a": "Ano. Pokud jste na stimulaci reagovala dobře, můžete darovat opakovaně. Darování neovlivní vaši budoucí plodnost – mnoho dárkyň má později vlastní děti."
+            },
+            {
+                "q": "Je darování anonymní?",
+                "a": "Ano, zcela. Dárkyně ani příjemkyně se nikdy nedozví, kdo je ta druhá."
+            }
+        ]
+    },
+    "join": {
+        "title": "Chci se stát dárkyní",
+        "text": "Máte zájem darovat vajíčka? Je to jednoduché. Vyplňte online formulář a pracovnice kliniky se vám ozve, vysvětlí vám celý postup a domluví první návštěvu.",
+        "sources": [
+            "Kamarádka",
+            "Z předchozí zkušenosti",
+            "Od lékaře",
+            "Facebook",
+            "Instagram",
+            "Reklama na internetu",
+            "Rádio",
+            "Časopis",
+            "Letáček \/ plakát"
+        ],
+        "done": "Děkujeme, přihláška je odeslaná. Koordinátorka se vám ozve do dvou pracovních dnů."
+    },
+    "footer": {
+        "title": "Ozvěte se nám, rádi vás uvidíme",
+        "text": "Darování vajíček vedeme na klinice IVF Zlín už přes dvacet let. O každou dárkyni se staráme s respektem, diskrétně a pod dohledem zkušených lékařů.",
+        "doc_name": "Prim. MUDr. David Rumpík, Ph.D.",
+        "doc_role": "ředitel kliniky\nIVF specialista",
+        "tagline": "Dárcovský program kliniky IVF Zlín.\nPomáháme plnit sny o rodině už 25 let."
+    },
+    "contact": {
+        "phone": "+420 725 005 218",
+        "emails": "petra.kucerova@ivfzlin.cz, anna.rakova@ivfzlin.cz",
+        "address": "IVF Zlín\nU Lomu 638\n760 01 Zlín",
+        "keep_months": 12
+    },
+    "seo": {
+        "title": "Darujte vajíčko – Darování vajíček – IVF Zlín",
+        "description": "Darujte vajíčko a pomozte páru k vlastnímu miminku. Dárcovský program IVF Zlín: anonymně, pod dohledem lékařů, vyšetření zdarma a kompenzace až 40 000 Kč."
+    }
+}

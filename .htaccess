@@ -1,7 +1,13 @@
 # darovatvajicka.cz – přesměrování starých podstránek na nový jednostránkový web
 # Apache (mod_rewrite). Flag NE zajistí, že se "#" v cíli nezakóduje na %23.
 
+DirectoryIndex index.php index.html
+
 RewriteEngine On
+
+# Neveřejné složky (data, přihlášky, zálohy, zdrojáky) – 404 navenek
+RewriteRule ^(data|lib|tools)(/|$) - [R=404,L,NC]
+RewriteRule (^|/)\.(git|ht) - [R=404,L]
 
 # Vždy HTTPS a www.darovatvajicka.cz
 # (zachytí i darovatvajicka.cz bez www a doménu s pomlčkou darovat-vajicka.cz, pokud míří na stejný hosting)

@@ -1,0 +1,717 @@
+[
+ {
+  "id": "hero",
+  "title": "Úvod (hlavní fotka)",
+  "fields": [
+   {
+    "k": "pill1",
+    "label": "Nadpis – 1. bublina",
+    "type": "text",
+    "max": 12,
+    "help": "Velké písmo v obrysové bublině. Krátce, ideálně jedno slovo."
+   },
+   {
+    "k": "pill2",
+    "label": "Nadpis – 2. bublina",
+    "type": "text",
+    "max": 12
+   },
+   {
+    "k": "pill3",
+    "label": "Nadpis – 3. bublina",
+    "type": "text",
+    "max": 12
+   },
+   {
+    "k": "lead",
+    "label": "Text pod nadpisem",
+    "type": "area",
+    "max": 170
+   },
+   {
+    "k": "cta1",
+    "label": "Hlavní tlačítko (červené)",
+    "type": "text",
+    "max": 24
+   },
+   {
+    "k": "cta2",
+    "label": "Druhé tlačítko",
+    "type": "text",
+    "max": 18
+   },
+   {
+    "k": "chip_big",
+    "label": "Rámeček – částka",
+    "type": "text",
+    "max": 12,
+    "help": "Např. „až 40 000 Kč“"
+   },
+   {
+    "k": "chip_small",
+    "label": "Rámeček – popisek",
+    "type": "text",
+    "max": 50
+   }
+  ]
+ },
+ {
+  "id": "facts",
+  "title": "Čísla pod úvodem",
+  "type": "list",
+  "min": 3,
+  "max": 3,
+  "item_label": "Číslo",
+  "item": [
+   {
+    "k": "num",
+    "label": "Číslo",
+    "type": "int",
+    "min": 0,
+    "max": 99999,
+    "help": "Jen číslice (nejvýše 99 999), při načtení se napočítá."
+   },
+   {
+    "k": "suf",
+    "label": "Za číslem",
+    "type": "text",
+    "max": 6,
+    "help": "Např. „+“ nebo „+ let“"
+   },
+   {
+    "k": "label",
+    "label": "Popisek",
+    "type": "text",
+    "max": 36
+   }
+  ]
+ },
+ {
+  "id": "why",
+  "title": "Proč darovat vajíčko",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "intro",
+    "label": "Úvodní text",
+    "type": "area",
+    "max": 230
+   },
+   {
+    "k": "caption",
+    "label": "Štítek na fotce",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "items",
+    "label": "Důvody",
+    "type": "list",
+    "min": 3,
+    "max": 6,
+    "item_label": "Důvod",
+    "item": [
+     {
+      "k": "icon",
+      "label": "Ikona",
+      "type": "select",
+      "options": [
+       [
+        "srdce",
+        "Srdce"
+       ],
+       [
+        "plus",
+        "Plus (zdraví)"
+       ],
+       [
+        "dna",
+        "DNA"
+       ],
+       [
+        "zamek",
+        "Zámek (anonymita)"
+       ],
+       [
+        "penize",
+        "Peníze"
+       ],
+       [
+        "hvezda",
+        "Hvězda"
+       ],
+       [
+        "ruce",
+        "Podaná ruka"
+       ]
+      ]
+     },
+     {
+      "k": "title",
+      "label": "Nadpis",
+      "type": "text",
+      "max": 40
+     },
+     {
+      "k": "text",
+      "label": "Text",
+      "type": "area",
+      "max": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "can",
+  "title": "Podmínky (Můžu se stát dárkyní?)",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "intro",
+    "label": "Úvodní text",
+    "type": "area",
+    "max": 170
+   },
+   {
+    "k": "items",
+    "label": "Podmínky",
+    "type": "list",
+    "min": 3,
+    "max": 10,
+    "item_label": "Podmínka",
+    "item": {
+     "type": "area",
+     "max": 130
+    }
+   },
+   {
+    "k": "tester_title",
+    "label": "Kalkulačka – nadpis",
+    "type": "text",
+    "max": 36
+   },
+   {
+    "k": "tester_text",
+    "label": "Kalkulačka – text",
+    "type": "area",
+    "max": 110
+   },
+   {
+    "k": "note",
+    "label": "Kalkulačka – poznámka",
+    "type": "area",
+    "max": 130
+   },
+   {
+    "k": "age_min",
+    "label": "Kalkulačka – minimální věk",
+    "type": "int",
+    "min": 15,
+    "max": 40
+   },
+   {
+    "k": "age_max",
+    "label": "Kalkulačka – maximální věk",
+    "type": "int",
+    "min": 18,
+    "max": 50
+   },
+   {
+    "k": "bmi_max",
+    "label": "Kalkulačka – maximální BMI",
+    "type": "int",
+    "min": 20,
+    "max": 40
+   }
+  ]
+ },
+ {
+  "id": "steps",
+  "title": "Jak darování probíhá",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "intro",
+    "label": "Úvodní text",
+    "type": "area",
+    "max": 140
+   },
+   {
+    "k": "items",
+    "label": "Kroky",
+    "type": "list",
+    "min": 3,
+    "max": 8,
+    "item_label": "Krok",
+    "item": [
+     {
+      "k": "title",
+      "label": "Nadpis kroku",
+      "type": "text",
+      "max": 30
+     },
+     {
+      "k": "text",
+      "label": "Text",
+      "type": "area",
+      "max": 130
+     }
+    ]
+   },
+   {
+    "k": "calm",
+    "label": "Štítky pod kroky",
+    "type": "list",
+    "min": 0,
+    "max": 4,
+    "item_label": "Štítek",
+    "item": {
+     "type": "text",
+     "max": 32
+    }
+   }
+  ]
+ },
+ {
+  "id": "money",
+  "title": "Kompenzace",
+  "fields": [
+   {
+    "k": "label",
+    "label": "Malý nadpis",
+    "type": "text",
+    "max": 30
+   },
+   {
+    "k": "big",
+    "label": "Velká částka",
+    "type": "text",
+    "max": 12
+   },
+   {
+    "k": "text1",
+    "label": "Odstavec 1",
+    "type": "area",
+    "max": 170
+   },
+   {
+    "k": "text2",
+    "label": "Odstavec 2",
+    "type": "area",
+    "max": 130
+   },
+   {
+    "k": "items",
+    "label": "Body vpravo",
+    "type": "list",
+    "min": 1,
+    "max": 4,
+    "item_label": "Bod",
+    "item": [
+     {
+      "k": "title",
+      "label": "Nadpis",
+      "type": "text",
+      "max": 32
+     },
+     {
+      "k": "text",
+      "label": "Text",
+      "type": "area",
+      "max": 100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "story",
+  "title": "Příběh",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "lead",
+    "label": "Úvod příběhu",
+    "type": "area",
+    "max": 170
+   },
+   {
+    "k": "quote",
+    "label": "Citace",
+    "type": "area",
+    "max": 600,
+    "help": "Uvozovky se doplní automaticky."
+   },
+   {
+    "k": "who",
+    "label": "Podpis",
+    "type": "text",
+    "max": 60
+   }
+  ]
+ },
+ {
+  "id": "coord",
+  "title": "Koordinátorky",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "intro",
+    "label": "Úvodní text",
+    "type": "area",
+    "max": 160
+   },
+   {
+    "k": "people",
+    "label": "Koordinátorky",
+    "type": "list",
+    "min": 1,
+    "max": 4,
+    "item_label": "Koordinátorka",
+    "item": [
+     {
+      "k": "photo",
+      "label": "Fotka",
+      "type": "photo"
+     },
+     {
+      "k": "name",
+      "label": "Jméno",
+      "type": "text",
+      "max": 40
+     },
+     {
+      "k": "role",
+      "label": "Funkce",
+      "type": "text",
+      "max": 45
+     },
+     {
+      "k": "text",
+      "label": "Představení",
+      "type": "area",
+      "max": 160
+     },
+     {
+      "k": "phone",
+      "label": "Telefon",
+      "type": "text",
+      "max": 20
+     },
+     {
+      "k": "email",
+      "label": "E-mail",
+      "type": "email",
+      "max": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "about",
+  "title": "Klinika a lékaři",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "paras",
+    "label": "Odstavce",
+    "type": "list",
+    "min": 1,
+    "max": 4,
+    "item_label": "Odstavec",
+    "item": {
+     "type": "area",
+     "max": 260
+    }
+   },
+   {
+    "k": "nums",
+    "label": "Čísla",
+    "type": "list",
+    "min": 0,
+    "max": 3,
+    "item_label": "Číslo",
+    "item": [
+     {
+      "k": "num",
+      "label": "Číslo",
+      "type": "text",
+      "max": 9,
+      "help": "Např. „25+ let“"
+     },
+     {
+      "k": "label",
+      "label": "Popisek",
+      "type": "text",
+      "max": 48
+     }
+    ]
+   },
+   {
+    "k": "badges",
+    "label": "Štítky",
+    "type": "list",
+    "min": 0,
+    "max": 4,
+    "item_label": "Štítek",
+    "item": {
+     "type": "text",
+     "max": 40
+    }
+   },
+   {
+    "k": "caption",
+    "label": "Popisek fotky budovy",
+    "type": "text",
+    "max": 50
+   },
+   {
+    "k": "docs_title",
+    "label": "Lékaři – nadpis",
+    "type": "text",
+    "max": 45
+   },
+   {
+    "k": "docs_intro",
+    "label": "Lékaři – úvodní text",
+    "type": "area",
+    "max": 230
+   },
+   {
+    "k": "doctors",
+    "label": "Lékaři",
+    "type": "list",
+    "min": 1,
+    "max": 12,
+    "item_label": "Lékař",
+    "item": [
+     {
+      "k": "photo",
+      "label": "Fotka",
+      "type": "photo"
+     },
+     {
+      "k": "name",
+      "label": "Jméno a titul",
+      "type": "text",
+      "max": 40
+     },
+     {
+      "k": "role",
+      "label": "Funkce",
+      "type": "text",
+      "max": 40
+     }
+    ]
+   },
+   {
+    "k": "also",
+    "label": "Text pod lékaři",
+    "type": "area",
+    "max": 260
+   }
+  ]
+ },
+ {
+  "id": "faq",
+  "title": "Časté otázky",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "intro",
+    "label": "Text vlevo",
+    "type": "area",
+    "max": 130
+   },
+   {
+    "k": "items",
+    "label": "Otázky",
+    "type": "list",
+    "min": 1,
+    "max": 20,
+    "item_label": "Otázka",
+    "item": [
+     {
+      "k": "q",
+      "label": "Otázka",
+      "type": "text",
+      "max": 90
+     },
+     {
+      "k": "a",
+      "label": "Odpověď",
+      "type": "area",
+      "max": 500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "join",
+  "title": "Přihláška",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "text",
+    "label": "Text vlevo",
+    "type": "area",
+    "max": 200
+   },
+   {
+    "k": "sources",
+    "label": "Možnosti „Jak jste se o nás dozvěděla?“",
+    "type": "list",
+    "min": 2,
+    "max": 14,
+    "item_label": "Možnost",
+    "item": {
+     "type": "text",
+     "max": 26
+    },
+    "help": "Možnost „Ostatní“ s polem pro upřesnění se přidá vždy na konec."
+   },
+   {
+    "k": "done",
+    "label": "Poděkování po odeslání (pokud se nepřesměruje)",
+    "type": "area",
+    "max": 130
+   }
+  ]
+ },
+ {
+  "id": "footer",
+  "title": "Patička",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Nadpis",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "text",
+    "label": "Text",
+    "type": "area",
+    "max": 190
+   },
+   {
+    "k": "doc_name",
+    "label": "Jméno u fotky",
+    "type": "text",
+    "max": 40
+   },
+   {
+    "k": "doc_role",
+    "label": "Funkce u fotky (každá na řádek)",
+    "type": "area",
+    "max": 50,
+    "rows": 2
+   },
+   {
+    "k": "tagline",
+    "label": "Text pod logem (každá věta na řádek)",
+    "type": "area",
+    "max": 90,
+    "rows": 2
+   }
+  ]
+ },
+ {
+  "id": "contact",
+  "title": "Kontakty a nastavení",
+  "fields": [
+   {
+    "k": "phone",
+    "label": "Hlavní telefon",
+    "type": "text",
+    "max": 20,
+    "help": "V menu, u přihlášky a v chybových hláškách."
+   },
+   {
+    "k": "emails",
+    "label": "Přihlášky posílat na e-maily",
+    "type": "text",
+    "max": 200,
+    "help": "Více adres oddělte čárkou."
+   },
+   {
+    "k": "address",
+    "label": "Adresa v patičce (každý řádek zvlášť)",
+    "type": "area",
+    "max": 80,
+    "rows": 3
+   },
+   {
+    "k": "keep_months",
+    "label": "Uchovávat přihlášky v administraci (měsíců)",
+    "type": "int",
+    "min": 1,
+    "max": 36,
+    "help": "Starší přihlášky se automaticky smažou."
+   }
+  ]
+ },
+ {
+  "id": "seo",
+  "title": "Vyhledávače (Google)",
+  "fields": [
+   {
+    "k": "title",
+    "label": "Titulek stránky",
+    "type": "text",
+    "max": 65,
+    "help": "Zobrazí se v Googlu a v záložce prohlížeče."
+   },
+   {
+    "k": "description",
+    "label": "Popis stránky",
+    "type": "area",
+    "max": 170,
+    "help": "Krátké shrnutí pro výsledky vyhledávání."
+   }
+  ]
+ }
+]
