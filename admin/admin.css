@@ -99,6 +99,7 @@ body:not([data-tab=obsah]) .bar{display:none}
 .app .d{color:#8a7266;font-size:14px}
 .app .tg{justify-self:start;font-size:13px;background:var(--sand);border-radius:99px;padding:3px 10px}
 .det{padding:4px 18px 18px;display:grid;gap:14px}
+.det[hidden]{display:none}
 .det dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px;margin:0}
 .det dt{color:#8a7266}.det dd{margin:0}
 .det .acts{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}

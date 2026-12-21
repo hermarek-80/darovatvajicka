@@ -71,7 +71,8 @@ function field(f, get, set, ctx = '') {
 }
 
 function photoField(f, get, set, ctx) {
-  const img = h('img', { alt: '', src: get() ? '../' + get() : '' });
+  const src = p => !p ? '' : (p.startsWith('data:') ? p : '../' + p);
+  const img = h('img', { alt: '', src: src(get()) });
   const pos = h('select', { title: 'Výřez fotky' }, h('option', { value: '0.15' }, 'Výřez: hlava nahoře'), h('option', { value: '0.3', selected: true }, 'Výřez: standard'), h('option', { value: '0.5' }, 'Výřez: střed'));
   const file = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true });
   const btn = h('button', { type: 'button', class: 'ghost sm', onclick: () => file.click() }, get() ? 'Vyměnit fotku' : 'Nahrát fotku');
@@ -83,7 +84,7 @@ function photoField(f, get, set, ctx) {
       const fd = new FormData(); fd.append('foto', blob, 'foto.jpg'); fd.append('y', pos.value); fd.append('jmeno', ctx || 'foto');
       const j = await api('upload', fd);
       if (!j.ok) throw new Error(j.error);
-      set(j.photo); img.src = '../' + j.photo; setDirty(true); btn.textContent = 'Vyměnit fotku';
+      set(j.photo); img.src = src(j.photo); setDirty(true); btn.textContent = 'Vyměnit fotku';
     } catch (e) { toast(e.message || 'Nahrání se nepovedlo.', true); btn.textContent = get() ? 'Vyměnit fotku' : 'Nahrát fotku'; }
     btn.disabled = false; file.value = '';
   });
@@ -153,7 +154,7 @@ function renderContent() {
 }
 
 /* ---------- záložka Přihlášky ---------- */
-let apps = B.apps, filt = 'vse';
+let apps = B.apps, filt = 'vse'; const openIds = new Set();
 const fmtDate = s => new Date(s).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const updCount = () => { const n = apps.filter(a => a.stav === 'nova').length; $('#newcount').textContent = n ? n : ''; };
 function renderApps() {
@@ -169,17 +170,17 @@ function renderApps() {
 }
 function appRow(a) {
   const u = a.udaje || {};
-  const det = h('div', { class: 'det', hidden: true },
+  const det = h('div', { class: 'det', hidden: !openIds.has(a.id) },
     h('dl', {}, Object.entries(u).map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
     a.email_odeslan ? null : h('p', { class: 'warnbox' }, 'Upozornění: e-mail s touto přihláškou se nepodařilo odeslat. Kontaktujte prosím dárkyni podle údajů výše.'));
-  const st = h('select', { onchange: async () => { const fd = new FormData(); fd.append('id', a.id); fd.append('stav', st.value); const j = await api('app', fd); if (j.ok) { apps = j.apps; toast('Stav uložen.'); updCount(); row.className = 'app st-' + st.value; } else toast(j.error, true); } },
+  const st = h('select', { onchange: async () => { const fd = new FormData(); fd.append('id', a.id); fd.append('stav', st.value); const j = await api('app', fd); if (j.ok) { apps = j.apps; toast('Stav uložen.'); const y = scrollY; renderApps(); scrollTo(0, y); } else toast(j.error, true); } },
     Object.entries(B.stavy).map(([k, l]) => h('option', { value: k, selected: k === a.stav }, l)));
   const note = h('textarea', { rows: 2, maxlength: 1000, placeholder: 'Interní poznámka (vidí jen administrace)' }); note.value = a.poznamka || '';
   note.addEventListener('change', async () => { const fd = new FormData(); fd.append('id', a.id); fd.append('poznamka', note.value); const j = await api('app', fd); if (j.ok) { apps = j.apps; toast('Poznámka uložena.'); } else toast(j.error, true); });
   const del = h('button', { class: 'del sm', onclick: async () => { if (!confirm('Smazat přihlášku natrvalo? Tuto akci nelze vrátit.')) return; const fd = new FormData(); fd.append('id', a.id); fd.append('op', 'delete'); const j = await api('app', fd); if (j.ok) { apps = j.apps; renderApps(); toast('Přihláška smazána.'); } else toast(j.error, true); } }, 'Smazat');
   det.append(h('div', { class: 'acts' }, h('label', {}, 'Stav ', st), note, del));
   const row = h('div', { class: 'app st-' + a.stav },
-    h('button', { class: 'sum', onclick: () => { det.hidden = !det.hidden; } },
+    h('button', { class: 'sum', 'aria-expanded': openIds.has(a.id) ? 'true' : 'false', onclick: e => { det.hidden = !det.hidden; det.hidden ? openIds.delete(a.id) : openIds.add(a.id); e.currentTarget.setAttribute('aria-expanded', String(!det.hidden)); } },
       h('span', { class: 'd' }, fmtDate(a.prijato)), h('b', {}, u['Jméno a příjmení'] || '—'), h('span', {}, `${u['Věk'] || '?'} let · ${u['Město'] || ''}`), h('span', { class: 'tg' }, B.stavy[a.stav] || a.stav)),
     det);
   return row;
