@@ -29,7 +29,8 @@ function nbsp(string $s): string {
     $nb = "\u{00A0}";
     // jednopísmenná slova (v, k, s, z, o, u, a, i) – i po sobě jdoucí ("a v")
     $s = preg_replace('/(?<![\p{L}\p{N}.])([vkszouai])\h+/iu', '$1' . $nb, $s);
-    $s = preg_replace('/(\d)\h+(?=\d{3}(?!\d))/u', '$1' . $nb, $s);                 // 40 000
+    $s = preg_replace('/(\d)\h+(?=\d{3}(?!\d))/u', '$1' . $nb, $s);
+    $s = preg_replace('/(\d)([–-])(?=\d)/u', "\$1\$2\u{2060}", $s);                 // 18–33 nerozdělit                 // 40 000
     $s = preg_replace('/(\d)\h+(Kč|let|%|min|minut|cm|kg|dní|dnů|týdnů|měsíců|vteřin)(?!\p{L})/u', '$1' . $nb . '$2', $s);
     $s = preg_replace('/(?<!\p{L})(č\.|tel\.|MUDr\.|Ing\.|prof\.|Prim\.)\h+/u', '$1' . $nb, $s);
     return $s;

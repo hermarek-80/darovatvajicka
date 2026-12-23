@@ -1,0 +1,591 @@
+<style>
+/* ===== IVF Zlín – darování vajíček · verze B ===== */
+@font-face{font-family:Fav;src:url(assets/fonts/fav-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fav;src:url(assets/fonts/fav-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --paper:#F7F4EF; --paper2:#EFE8DF; --ink:#2B1F19; --text:#45352D; --muted:#6F5E54;
+  --rule:#DDD3C7; --rose:#97675E; --dark:#33241E; --cta:#C2382F; --cta-h:#A82F27;
+  --wrap:1280px; --pad:clamp(20px,5vw,56px); --sec:clamp(88px,10vw,152px); --gap:clamp(16px,2vw,24px);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.6 Fav,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+h1,h2,h3{color:var(--ink);font-weight:400;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
+h3{font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
+:focus-visible{outline:2px solid var(--cta);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.sec{padding:var(--sec) 0}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--text)}
+.kicker{display:block;font-size:14px;font-weight:500;color:var(--rose);margin-bottom:20px;letter-spacing:.01em}
+.muted{color:var(--muted)}
+.rule{border-top:1px solid var(--rule)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:4px;font:500 16px/1.2 Fav,Arial,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s;text-align:center}
+.btn.cta{background:var(--cta);color:#fff}
+.btn.cta:hover{background:var(--cta-h)}
+.btn.line{border-color:currentColor;color:var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tlink{font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tlink:hover{color:var(--cta)}
+
+/* navigace */
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,244,239,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.solid{border-bottom-color:var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.nav .logo img{height:44px;width:auto}
+.nav .logo .w{display:none}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0;margin:0 0 0 auto}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--text)}
+.nav ul a:hover{color:var(--cta)}
+.nav .mcta{display:none}
+.nav>.wrap>.btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;color:var(--ink);cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s}
+.burger span+span{margin-top:7px}
+.scrim{display:none}
+
+/* úvod */
+.hero{position:relative;background:var(--paper)}
+.hero .grid{min-height:min(calc(100svh - 76px),860px);align-items:center}
+.hero .txt{grid-column:1/7;padding:72px 0 88px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:.16em;font-size:clamp(46px,6.2vw,96px);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.005em;color:var(--ink);margin-bottom:36px}
+.pills span{border:.04em solid currentColor;border-radius:999px;padding:.08em .42em .12em}
+.pills span:nth-child(2){margin-left:.7em}
+.pills span:nth-child(3){margin-left:.25em}
+.hero .lead{max-width:30em;margin-bottom:36px}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.hero .ph{position:absolute;top:0;bottom:0;right:0;width:calc(50% - var(--gap) / 2 + 0px)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:64% 30%}
+@media(min-width:1381px){.hero .ph{width:calc(50vw - 640px + 640px - var(--gap)/2)}}
+
+/* čísla */
+.facts{border-bottom:1px solid var(--rule)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
+.facts .f{padding:36px 0 40px;border-top:1px solid var(--rule)}
+.facts b{display:block;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px;white-space:nowrap}
+.facts span{display:block;font-size:15px;line-height:1.4;color:var(--muted);max-width:16em}
+
+/* proč darovat */
+.why .head{grid-column:1/6}
+.why .head .lead{margin-top:28px}
+.why figure{margin-top:48px}
+.why figure img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.why .list{grid-column:7/13;align-self:start;margin-top:8px}
+.why .list li{display:grid;gap:8px;padding:28px 0;border-top:1px solid var(--rule)}
+.why .list li:last-child{border-bottom:1px solid var(--rule)}
+.why .list p{color:var(--muted)}
+ul.plain{list-style:none;padding:0}
+
+/* podmínky */
+.can{border-top:1px solid var(--rule)}
+.can .head{grid-column:1/6}
+.can .head .lead{margin-top:28px}
+.can .conds{grid-column:7/13;counter-reset:c}
+.can .conds li{position:relative;padding:16px 0 16px 34px;border-top:1px solid var(--rule)}
+.can .conds li:last-child{border-bottom:1px solid var(--rule)}
+.can .conds li::before{content:"";position:absolute;left:2px;top:27px;width:14px;height:1.5px;background:var(--rose)}
+.tester{grid-column:1/13;margin-top:clamp(56px,7vw,96px);background:var(--paper2);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,3vw,48px);align-items:start}
+.tester h3{font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
+.tester .intro p{color:var(--muted);font-size:15px}
+.tester .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tester label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--ink)}
+.tester input{width:100%;min-width:0;height:52px;border:1px solid #CFC3B5;border-radius:3px;background:#fff;padding:0 14px;font:400 17px Fav,Arial,sans-serif;color:var(--ink)}
+.tester input:focus{border-color:var(--ink);outline:none}
+.tester .note{grid-column:2/3;font-size:13px;color:var(--muted);margin-top:-8px}
+.result{min-height:52px;border-left:2px solid var(--rule);padding:2px 0 2px 20px}
+.result b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
+.result p{font-size:15px;color:var(--muted)}
+.result .bmi{font-size:15px;color:var(--text);margin-bottom:4px}
+.result .bmi strong{font-weight:500;color:var(--ink)}
+.result.ok{border-left-color:#5E8A5A}
+.result.no{border-left-color:var(--cta)}
+.result .go{margin-top:16px;min-height:46px}
+
+/* průběh */
+.steps{border-top:1px solid var(--rule)}
+.steps .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:56px}
+.steps .head h2{grid-column:1/7}
+.steps .head p{grid-column:8/13;color:var(--muted)}
+.steps ol{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:28px 0;border-top:1px solid var(--rule);align-items:baseline}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s,decimal-leading-zero);grid-column:1/2;font-size:15px;font-weight:500;color:var(--rose);font-variant-numeric:tabular-nums}
+.steps li h3{grid-column:2/6}
+.steps li p{grid-column:7/13;color:var(--muted)}
+.steps .calm{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px;font-size:15px;color:var(--text)}
+.steps .calm span{display:inline-flex;align-items:center;gap:10px}
+.steps .calm span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+
+/* kompenzace */
+.money{background:var(--dark);color:#E9DED4}
+.money .label{font-size:15px;font-weight:500;color:#C9A79E;margin-bottom:12px}
+.money .big{font-size:clamp(68px,13vw,184px);line-height:.92;font-weight:400;letter-spacing:-.045em;color:#fff;margin-bottom:clamp(40px,5vw,64px)}
+.money .grid{row-gap:48px}
+.money .txt{grid-column:1/6}
+.money .txt p+p{margin-top:16px}
+.money .txt p{color:#E9DED4}
+.money ul{grid-column:7/13;list-style:none;padding:0}
+.money li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);padding:20px 0;border-top:1px solid rgba(233,222,212,.22)}
+.money li:last-child{border-bottom:1px solid rgba(233,222,212,.22)}
+.money li b{font-weight:500;color:#fff}
+.money li span{color:#CDBFB4;font-size:15px}
+
+/* příběh */
+.story{padding:0}
+.story .grid{align-items:stretch}
+.story figure{grid-column:1/8;position:relative;margin-left:calc(-1 * max(var(--pad), (100vw - var(--wrap)) / 2 + var(--pad)))}
+.story figure img{width:100%;height:100%;min-height:560px;object-fit:cover}
+.story figure small{position:absolute;left:max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));bottom:16px;font-size:12px;color:rgba(255,255,255,.85)}
+.story .txt{grid-column:9/13;padding:var(--sec) 0;align-self:center}
+.story .txt h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:20px}
+.story .txt .intro{color:var(--muted);margin-bottom:28px}
+.story blockquote{font-size:clamp(20px,1.75vw,24px);line-height:1.45;color:var(--ink);letter-spacing:-.01em;text-indent:-.42em}
+.story .who{display:block;margin-top:24px;font-size:15px;color:var(--muted)}
+
+/* koordinátorky */
+.coord{border-top:1px solid var(--rule)}
+.coord .head{grid-column:1/5}
+.coord .head p{margin-top:24px;color:var(--muted)}
+.coord .people{grid-column:6/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--gap)}
+.person .ph{overflow:hidden;margin-bottom:20px;background:var(--paper2)}
+.person .ph img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform .6s ease}
+.person:hover .ph img{transform:scale(1.03)}
+.person h3{font-size:22px;font-weight:400;letter-spacing:-.01em}
+.person .role{display:block;font-size:14px;color:var(--rose);margin:4px 0 14px}
+.person p{font-size:15px;color:var(--muted);margin-bottom:16px}
+.person .ct{display:grid;gap:4px;font-size:15px}
+.person .ct a{text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.person .ct a:hover{color:var(--cta);text-decoration:underline}
+
+/* klinika */
+.about{border-top:1px solid var(--rule)}
+.about .head{grid-column:1/6}
+.about .body{grid-column:7/13}
+.about .body p+p{margin-top:18px}
+.about .facts2{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:64px}
+.about .bld{grid-column:1/8}
+.about .bld img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about .bld figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.about .side{grid-column:9/13;display:grid;align-content:start;gap:0}
+.about .side .n{padding:20px 0;border-top:1px solid var(--rule)}
+.about .side .n b{display:block;font-weight:400;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--ink);margin-bottom:8px}
+.about .side .n span{font-size:15px;color:var(--muted)}
+.about .side ul{list-style:none;padding:0;margin-top:8px;border-top:1px solid var(--rule)}
+.about .side ul li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--text)}
+.docs-h{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(80px,9vw,128px);margin-bottom:40px;align-items:end}
+.docs-h h3{grid-column:1/7;font-size:clamp(26px,2.4vw,34px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.docs-h p{grid-column:8/13;color:var(--muted);font-size:15px}
+.docs{grid-column:1/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px var(--gap)}
+.doc .ph{overflow:hidden;background:var(--paper2);margin-bottom:16px}
+.doc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;transition:transform .6s ease}
+.doc:hover img{transform:scale(1.03)}
+.doc b{display:block;font-weight:500;color:var(--ink)}
+.doc span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.about .also{grid-column:1/9;margin-top:48px;font-size:15px;color:var(--muted)}
+
+/* otázky */
+.faq{border-top:1px solid var(--rule)}
+.faq .head{grid-column:1/5}
+.faq .head p{margin-top:24px;color:var(--muted)}
+.faq .list{grid-column:6/13}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:24px 0;font-size:19px;color:var(--ink);font-weight:400;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{position:relative;flex:none;width:16px;height:16px;margin-top:6px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:var(--ink);transition:transform .25s}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq summary:hover{color:var(--cta)}
+.faq details p{padding:0 48px 28px 0;color:var(--muted);max-width:44em}
+
+/* přihláška */
+.join{border-top:1px solid var(--rule)}
+.join .head{grid-column:1/5}
+.join .head p{margin-top:24px;color:var(--muted)}
+.join .head .call{margin-top:32px;padding-top:24px;border-top:1px solid var(--rule);color:var(--text)}
+.join .head .call a{display:block;font-size:26px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-top:4px}
+.join .head .call a:hover{color:var(--cta)}
+#form{grid-column:6/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px var(--gap)}
+#form>label{grid-column:span 3;display:grid;gap:8px;font-size:14px;font-weight:500;color:var(--ink)}
+#form>label.s6{grid-column:span 6}
+#form>label.s2{grid-column:span 2}
+#form input[type=text],#form input[type=email],#form input[type=tel],#form input[type=number]{width:100%;min-width:0;height:52px;border:1px solid #CFC3B5;border-radius:3px;background:#fff;padding:0 14px;font:400 17px Fav,Arial,sans-serif;color:var(--ink)}
+#form input::placeholder{color:#A8988C}
+#form input:focus{border-color:var(--ink);outline:none}
+#form input.bad{border-color:var(--cta);background:#FFF7F5}
+#form .sec{grid-column:1/-1;margin-top:18px;padding-top:24px;border-top:1px solid var(--rule);font-size:13px;font-weight:500;color:var(--muted)}
+#form fieldset{grid-column:1/-1;border:0;padding:0;margin:0;min-width:0}
+#form legend{font-size:14px;font-weight:500;color:var(--ink);padding:0;margin-bottom:10px}
+#form legend span{font-weight:400!important;color:var(--muted)!important}
+.opts{display:flex;flex-wrap:wrap;gap:10px 28px}
+.opts label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:16px;color:var(--text);min-height:32px}
+.opts input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid #B5A698;background:#fff;display:grid;place-content:center;cursor:pointer}
+.opts input[type=radio]{border-radius:50%}
+.opts input[type=checkbox]{border-radius:3px}
+.opts input::before{content:"";width:10px;height:10px;transform:scale(0);transition:transform .12s;background:var(--ink)}
+.opts input[type=radio]::before{border-radius:50%}
+.opts input[type=checkbox]::before{width:11px;height:11px;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+.opts input:checked{border-color:var(--ink)}
+.opts input:checked::before{transform:scale(1)}
+.opts input:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+#form .other{display:none;margin-top:12px;max-width:420px}
+#form .other.on{display:block}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#form .agree{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;color:var(--text);cursor:pointer}
+#form .agree input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid #B5A698;border-radius:3px;background:#fff;display:grid;place-content:center}
+#form .agree input::before{content:"";width:11px;height:11px;transform:scale(0);background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);transition:transform .12s}
+#form .agree input:checked{border-color:var(--ink)}
+#form .agree input:checked::before{transform:scale(1)}
+#form .agree a{color:var(--ink)}
+#form .err{display:none;grid-column:1/-1;color:var(--cta);font-size:15px}
+#form .done{display:none;grid-column:1/-1;border-left:2px solid #5E8A5A;padding-left:16px;color:var(--ink)}
+#form button{grid-column:1/-1;justify-self:start;min-width:220px}
+#form button:disabled{opacity:.6;cursor:default}
+
+/* patička */
+.foot{border-top:1px solid var(--rule)}
+.foot .top{align-items:end}
+.foot .top .txt{grid-column:1/7;padding:var(--sec) 0 calc(var(--sec) * .8)}
+.foot .top h2{margin-bottom:20px}
+.foot .top p{color:var(--muted);max-width:32em;margin-bottom:32px}
+.foot .top .acts{display:flex;flex-wrap:wrap;gap:16px}
+.foot .top figure{grid-column:9/13;align-self:end}
+.foot .top figure img{width:100%;max-width:360px;margin-left:auto}
+.foot .top figcaption{text-align:right;font-size:14px;color:var(--muted);padding:12px 0 24px}
+.foot .top figcaption b{display:block;font-weight:500;color:var(--ink)}
+.foot .cols{border-top:1px solid var(--rule);padding:48px 0 40px}
+.foot .cols .grid{row-gap:32px}
+.foot .cols .c1{grid-column:1/5}
+.foot .cols .c{grid-column:span 2}
+.foot .cols .c:first-of-type{grid-column:6/8}
+.foot .cols img{height:44px;width:auto;margin-bottom:16px}
+.foot .cols h3{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:10px}
+.foot .cols p,.foot .cols a{font-size:15px;line-height:1.75;color:var(--muted);text-decoration:none}
+.foot .cols a:hover{color:var(--cta)}
+.foot .bar{border-top:1px solid var(--rule)}
+.foot .bar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:24px;font-size:13px;color:var(--muted)}
+.foot .bar a{color:var(--muted)}
+
+/* dialog GDPR */
+.gd{border:0;padding:0;max-width:760px;width:calc(100% - 32px);background:var(--paper);color:var(--text);border-radius:4px}
+.gd::backdrop{background:rgba(43,31,25,.55)}
+.gd .in{padding:40px 44px;overflow:auto;max-height:86vh}
+.gd h2{font-size:32px;margin-bottom:8px}
+.gd h3{font-size:17px;margin:24px 0 6px}
+.gd p,.gd li{font-size:15px;color:var(--text)}
+.gd ul{padding-left:20px;margin:0 0 8px}
+.gd .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-size:22px;color:var(--ink);line-height:1}
+
+/* ===== tablet ===== */
+@media(max-width:1080px){
+  .nav ul{gap:20px}.nav ul a{font-size:14px}
+  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tester{grid-template-columns:1fr 1fr}.tester .intro{grid-column:1/-1}.tester .note{grid-column:1/-1;margin-top:0}
+  .story .txt{grid-column:8/13}
+}
+/* ===== mobil ===== */
+@media(max-width:900px){
+  body{font-size:16px}
+  html{scroll-padding-top:68px}
+  .nav .wrap{height:68px}
+  .nav .logo img{height:38px}
+  .burger{display:block;margin-left:auto;position:relative;z-index:3}
+  .nav>.wrap>.btn{display:none}
+  .nav ul{display:flex;flex-direction:column;gap:0;position:fixed;top:68px;right:0;bottom:0;width:min(86vw,400px);margin:0;padding:8px 28px 32px;background:#fff;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;z-index:2;box-shadow:-12px 0 40px rgba(40,25,20,.14)}
+  .nav ul li{border-bottom:1px solid var(--rule)}
+  .nav ul a{display:block;padding:17px 0;font-size:18px;color:var(--ink)}
+  .nav ul li.mcta{display:block;border:0;padding-top:28px}
+  .nav ul li.mcta .btn{display:flex;width:100%;color:#fff;padding:0}
+  .nav ul li.mcta p{margin-top:16px;font-size:15px;color:var(--muted)}
+  .nav ul li.mcta p a{display:inline;padding:0;font-size:15px;text-decoration:underline}
+  .scrim{display:block;position:fixed;inset:68px 0 0;background:rgba(43,31,25,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;z-index:1}
+  .nav.open ul{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .nav.open .scrim{opacity:1;visibility:visible;transition:opacity .35s}
+  .nav.open .burger span:first-child{transform:translateY(4.5px) rotate(45deg)}
+  .nav.open .burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  body.menu-open{overflow:hidden}
+
+  .grid{display:block}
+  .hero .grid{min-height:0}
+  .hero .ph{position:relative;width:auto;height:auto;margin:0 calc(-1 * var(--pad))}
+  .hero .ph img{aspect-ratio:4/3;height:auto;object-position:66% 30%}
+  .hero{display:flex;flex-direction:column-reverse}
+  .hero .txt{padding:40px 0 56px}
+  .pills{font-size:clamp(40px,12vw,60px);margin-bottom:28px}
+  .hero .acts{flex-direction:column;align-items:stretch}.hero .acts .btn{width:100%}.hero .acts .tlink{align-self:flex-start}
+
+  .facts .f{padding:24px 0 28px}
+  .why .list,.can .conds{margin-top:40px}
+  .why figure{margin-top:36px}
+  .tester{display:block;margin-top:56px;padding:28px 20px}
+  .tester .fields{margin:24px 0}
+  .tester .note{margin-top:16px}
+  .steps .head{display:block;margin-bottom:36px}.steps .head p{margin-top:20px}
+  .steps li{grid-template-columns:44px 1fr;row-gap:6px;padding:22px 0}
+  .steps li::before{grid-column:1;grid-row:1/3}
+  .steps li h3,.steps li p{grid-column:2}
+  .money .txt,.money ul{margin-top:0}.money ul{margin-top:40px}
+  .money li{grid-template-columns:1fr;gap:4px}
+  .story{display:flex;flex-direction:column}
+  .story figure{margin:0 calc(-1 * var(--pad))}
+  .story figure img{min-height:0;aspect-ratio:4/3;height:auto}
+  .story figure small{left:var(--pad)}
+  .story .txt{padding:48px 0 var(--sec)}
+  .coord .people{grid-template-columns:1fr 1fr;gap:40px 16px;margin-top:40px}
+  .person h3{font-size:19px}
+  .about .body{margin-top:28px}
+  .about .facts2{display:block;margin-top:48px}
+  .about .side{margin-top:32px}
+  .docs-h{display:block;margin-top:72px;margin-bottom:28px}.docs-h p{margin-top:14px}
+  .docs{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .faq .list{margin-top:36px}
+  .faq summary{font-size:17px;padding:20px 0}
+  .faq details p{padding-right:0}
+  #form{margin-top:40px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  #form>label,#form>label.s6{grid-column:1/-1}
+  #form>label.s2{grid-column:span 1}
+  #form>label.s2:nth-of-type(4){grid-column:1/-1}
+  #form button{width:100%}
+  .foot .top{display:flex;flex-direction:column}
+  .foot .top .txt{padding:var(--sec) 0 32px}
+  .foot .top .acts{flex-direction:column}.foot .top .acts .btn{width:100%}
+  .foot .top figure{align-self:stretch;display:flex;align-items:flex-end;gap:16px}
+  .foot .top figure img{width:46%;max-width:220px;margin:0}
+  .foot .top figcaption{text-align:left;padding-bottom:20px}
+  .foot .cols .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+  .foot .cols .c1{grid-column:1/-1}
+  .foot .cols .c,.foot .cols .c:first-of-type{grid-column:auto}
+  .foot .bar .wrap{flex-direction:column}
+}
+@media(max-width:420px){
+  .coord .people,.docs{grid-template-columns:1fr 1fr}
+  .tester .fields{grid-template-columns:1fr 1fr 1fr;gap:8px}
+}
+/* pojistka pro texty z administrace */
+.pills span,.btn,.person h3,.person .ct a,.foot a,.doc b,.facts span,.why h3,.steps h3{overflow-wrap:anywhere}
+.money .big,.facts b,.about .side .n b{overflow-wrap:anywhere}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+html:has(body.menu-open){overflow:hidden}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="IVF Zlín – úvod"><img src="assets/img/logo-rose.webp" alt="IVF Zlín" width="160" height="58"></a>
+    <ul id="menu">
+      <li><a href="#proc">Proč darovat</a></li>
+      <li><a href="#podminky">Podmínky</a></li>
+      <li><a href="#prubeh">Průběh</a></li>
+      <li><a href="#kompenzace">Kompenzace</a></li>
+      <li><a href="#tym">Klinika a lékaři</a></li>
+      <li><a href="#otazky">Otázky</a></li>
+      <li class="mcta"><a href="#prihlaska" class="btn cta"><?= t($c['hero']['cta1']) ?></a><p>Raději zavoláte? <a href="<?= e(tel_href($c['contact']['phone'])) ?>"><?= t($c['contact']['phone']) ?></a></p></li>
+    </ul>
+    <a href="#prihlaska" class="btn cta">Přihláška</a>
+    <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <div class="scrim" id="scrim"></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div class="txt">
+      <h1 class="pills" aria-label="<?= e(trim($c['hero']['pill1'] . ' ' . $c['hero']['pill2'] . ' ' . $c['hero']['pill3'])) ?>"><?php foreach (['pill1', 'pill2', 'pill3'] as $k) if (trim($c['hero'][$k]) !== '') echo '<span>' . t($c['hero'][$k]) . '</span> '; ?></h1>
+      <p class="lead"><?= t($c['hero']['lead']) ?></p>
+      <div class="acts">
+        <a href="#prihlaska" class="btn cta"><?= t($c['hero']['cta1']) ?></a>
+        <a href="#podminky" class="tlink"><?= t($c['hero']['cta2']) ?></a>
+      </div>
+    </div>
+  </div>
+  <div class="ph"><img src="assets/img/hero2-1200.webp" srcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="800" fetchpriority="high" alt="Žena v hořčicovém svetru se v podzimním parku tiskne ke stromu"></div>
+</section>
+
+<section class="facts" aria-label="Klinika v číslech">
+  <div class="wrap">
+<?php foreach ($c['facts'] as $f): ?>
+    <div class="f"><b data-to="<?= (int)$f['num'] ?>" data-suf="<?= e($f['suf']) ?>"><?= fmt_num((int)$f['num']) . e($f['suf']) ?></b><span><?= t($f['label']) ?></span></div>
+<?php endforeach ?>
+    <div class="f"><b><?= t($c['hero']['chip_big']) ?></b><span><?= t($c['hero']['chip_small']) ?></span></div>
+  </div>
+</section>
+
+<section class="why sec" id="proc">
+  <div class="wrap grid">
+    <div class="head">
+      <h2><?= t($c['why']['title']) ?></h2>
+      <p class="lead"><?= t($c['why']['intro']) ?></p>
+      <figure><img loading="lazy" decoding="async" src="assets/img/feet.webp" width="1000" height="775" alt="Dlaně rodičů tvoří srdce kolem nožiček miminka"></figure>
+    </div>
+    <ul class="list plain">
+<?php foreach ($c['why']['items'] as $it): ?>
+      <li><h3><?= t($it['title']) ?></h3><p><?= t($it['text']) ?></p></li>
+<?php endforeach ?>
+    </ul>
+  </div>
+</section>
+
+<section class="can sec" id="podminky">
+  <div class="wrap grid">
+    <div class="head">
+      <h2><?= t($c['can']['title']) ?></h2>
+      <p class="lead"><?= t($c['can']['intro']) ?></p>
+    </div>
+    <ul class="conds plain">
+<?php foreach ($c['can']['items'] as $it): ?>
+      <li><?= t($it) ?></li>
+<?php endforeach ?>
+    </ul>
+    <div class="tester">
+      <div class="intro"><h3><?= t($c['can']['tester_title']) ?></h3><p><?= t($c['can']['tester_text']) ?></p></div>
+      <div class="fields">
+        <label>Věk<input id="age" type="number" inputmode="numeric" min="15" max="60" placeholder="25"></label>
+        <label>Výška (cm)<input id="h" type="number" inputmode="numeric" min="130" max="210" placeholder="168"></label>
+        <label>Váha (kg)<input id="w" type="number" inputmode="numeric" min="35" max="200" placeholder="60"></label>
+      </div>
+      <div class="result" id="res" aria-live="polite"><b>Vyplňte údaje</b><p>Výsledek se ukáže hned po zadání.</p></div>
+      <p class="note"><?= t($c['can']['note']) ?></p>
+    </div>
+  </div>
+</section>
+
+<section class="steps sec" id="prubeh">
+  <div class="wrap">
+    <div class="head"><h2><?= t($c['steps']['title']) ?></h2><p><?= t($c['steps']['intro']) ?></p></div>
+    <ol>
+<?php foreach ($c['steps']['items'] as $it): ?>
+      <li><h3><?= t($it['title']) ?></h3><p><?= t($it['text']) ?></p></li>
+<?php endforeach ?>
+    </ol>
+<?php if ($c['steps']['calm']): ?>
+    <p class="calm"><?php foreach ($c['steps']['calm'] as $s): ?><span><?= t($s) ?></span><?php endforeach ?></p>
+<?php endif ?>
+  </div>
+</section>
+
+<section class="money sec" id="kompenzace">
+  <div class="wrap">
+    <p class="label"><?= t($c['money']['label']) ?></p>
+    <p class="big"><?= t($c['money']['big']) ?></p>
+    <div class="grid">
+      <div class="txt">
+        <p><?= t($c['money']['text1']) ?></p>
+<?php if ($c['money']['text2'] !== ''): ?>
+        <p><?= t($c['money']['text2']) ?></p>
+<?php endif ?>
+      </div>
+      <ul>
+<?php foreach ($c['money']['items'] as $it): ?>
+        <li><b><?= t($it['title']) ?></b><span><?= t($it['text']) ?></span></li>
+<?php endforeach ?>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap grid">
+    <figure><img loading="lazy" decoding="async" src="assets/img/couple.webp" width="1200" height="800" alt="Těhotná žena v objetí partnera na letní louce"><small>Ilustrační foto</small></figure>
+    <div class="txt">
+      <h2><?= t($c['story']['title']) ?></h2>
+      <p class="intro"><?= t($c['story']['lead']) ?></p>
+      <blockquote>„<?= t(trim($c['story']['quote'], " „“\"")) ?>“</blockquote>
+      <span class="who"><?= t($c['story']['who']) ?></span>
+    </div>
+  </div>
+</section>
+
+<section class="coord sec" id="kontakt">
+  <div class="wrap grid">
+    <div class="head"><h2><?= t($c['coord']['title']) ?></h2><p><?= t($c['coord']['intro']) ?></p></div>
+    <div class="people">
+<?php foreach ($c['coord']['people'] as $p): ?>
+      <article class="person"><div class="ph"><img loading="lazy" decoding="async" src="<?= e($p['photo'] ?: 'assets/img/p-placeholder.webp') ?>" width="560" height="747" alt="<?= e($p['name']) ?>"></div><h3><?= t($p['name']) ?></h3><span class="role"><?= t($p['role']) ?></span><p><?= t($p['text']) ?></p><span class="ct"><?php if ($p['phone']): ?><a href="<?= e(tel_href($p['phone'])) ?>"><?= t($p['phone']) ?></a><?php endif ?><?php if ($p['email']): ?><a href="mailto:<?= e($p['email']) ?>"><?= e($p['email']) ?></a><?php endif ?></span></article>
+<?php endforeach ?>
+    </div>
+  </div>
+</section>
+
+<section class="about sec" id="tym">
+  <div class="wrap grid">
+    <div class="head"><h2><?= t($c['about']['title']) ?></h2></div>
+    <div class="body">
+<?php foreach ($c['about']['paras'] as $i => $p): ?>
+      <p<?= $i === 0 ? ' class="lead"' : '' ?>><?= t($p) ?></p>
+<?php endforeach ?>
+    </div>
+    <div class="facts2">
+      <figure class="bld"><img loading="lazy" decoding="async" src="assets/img/building.webp" width="900" height="675" alt="Budova kliniky IVF Zlín, U Lomu 638"><figcaption><?= t($c['about']['caption']) ?></figcaption></figure>
+      <div class="side">
+<?php foreach ($c['about']['nums'] as $n): ?>
+        <div class="n"><b><?= t($n['num']) ?></b><span><?= t($n['label']) ?></span></div>
+<?php endforeach ?>
+<?php if ($c['about']['badges']): ?>
+        <ul><?php foreach ($c['about']['badges'] as $b): ?><li><?= t($b) ?></li><?php endforeach ?></ul>
+<?php endif ?>
+      </div>
+    </div>
+    <div class="docs-h"><h3><?= t($c['about']['docs_title']) ?></h3><p><?= t($c['about']['docs_intro']) ?></p></div>
+    <div class="docs">
+<?php foreach ($c['about']['doctors'] as $d): ?>
+      <div class="doc"><div class="ph"><img loading="lazy" decoding="async" src="<?= e($d['photo'] ?: 'assets/img/p-placeholder.webp') ?>" width="560" height="747" alt="<?= e($d['name']) ?>"></div><b><?= t($d['name']) ?></b><span><?= t($d['role']) ?></span></div>
+<?php endforeach ?>
+    </div>
+<?php if ($c['about']['also'] !== ''): ?>
+    <p class="also"><?= t($c['about']['also']) ?></p>
+<?php endif ?>
+  </div>
+</section>
+
+<section class="faq sec" id="otazky">
+  <div class="wrap grid">
+    <div class="head"><h2><?= t($c['faq']['title']) ?></h2><p><?= t($c['faq']['intro']) ?></p></div>
+    <div class="list" id="faqlist">
+<?php foreach ($c['faq']['items'] as $i => $q): ?>
+      <details<?= $i ? '' : ' open' ?>><summary><?= t($q['q']) ?><i aria-hidden="true"></i></summary><p><?= t($q['a']) ?></p></details>
+<?php endforeach ?>
+    </div>
+  </div>
+</section>
+
+<section class="join sec" id="prihlaska">
+  <div class="wrap grid">
+    <div class="head">
+      <h2><?= t($c['join']['title']) ?></h2>
+      <p><?= t($c['join']['text']) ?></p>
+      <p class="call">Raději zavoláte?<a href="<?= e(tel_href($c['contact']['phone'])) ?>"><?= t($c['contact']['phone']) ?></a></p>
+    </div>
+@@FORM@@
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap grid top">
+    <div class="txt">
+      <h2><?= t($c['footer']['title']) ?></h2>
+      <p><?= t($c['footer']['text']) ?></p>
+      <div class="acts"><a href="#prihlaska" class="btn cta"><?= t($c['hero']['cta1']) ?></a><a href="#kontakt" class="btn line">Kontakt na koordinátorky</a></div>
+    </div>
+    <figure><img loading="lazy" decoding="async" src="assets/img/rumpik-cut.webp" width="720" height="985" alt="<?= e($c['footer']['doc_name']) ?>"><figcaption><b><?= t($c['footer']['doc_name']) ?></b><?= t($c['footer']['doc_role'], true) ?></figcaption></figure>
+  </div>
+  <div class="cols"><div class="wrap grid">
+    <div class="c1"><img loading="lazy" decoding="async" src="assets/img/logo-rose.webp" alt="IVF Zlín" width="160" height="58"><p><?= t($c['footer']['tagline'], true) ?></p></div>
+    <div class="c"><h3>Adresa</h3><p><?= t($c['contact']['address'], true) ?></p></div>
+    <div class="c"><h3>Kontakt</h3><p><?php
+      $links = [];
+      foreach ($c['coord']['people'] as $p) if ($p['phone']) $links[] = '<a href="' . e(tel_href($p['phone'])) . '">' . t($p['phone']) . '</a>';
+      foreach ($c['coord']['people'] as $p) if ($p['email']) $links[] = '<a href="mailto:' . e($p['email']) . '">' . e($p['email']) . '</a>';
+      echo implode('<br>', $links); ?></p></div>
+    <div class="c"><h3>Odkazy</h3><p><a href="#podminky">Podmínky</a><br><a href="#prubeh">Průběh darování</a><br><a href="#otazky">Časté otázky</a><br><a href="ochrana-osobnich-udaju">Ochrana osobních údajů</a><br><a href="https://www.ivfzlin.cz">ivfzlin.cz</a></p></div>
+  </div></div>
+  <div class="bar"><div class="wrap"><span>© <?= date('Y') ?> IVF Zlín</span><a href="#gdpr" data-gdpr>Zpracování osobních údajů</a></div></div>
+</footer>

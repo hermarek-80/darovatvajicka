@@ -42,6 +42,14 @@ Soubory ABC Favorit v `assets/fonts/` jsou zatím trial verze pouze pro náhled 
 
 **Úprava vzhledu (pro vývojáře):** šablona je `lib/view.php`, pole administrace `lib/schema.json`. Po změně šablony vygenerovat statickou kopii: `php tools/render.php > index.html`.
 
+## Verze B (revize designu)
+
+Alternativní vzhled stejného webu – stejný obsah, administrace, formulář i funkce, jen kultivovanější typografie a skladba (méně kartiček a pilulek, jeden papírový tón, tmavá plocha jen u kompenzace, kroky jako číslovaná tabulka, fotky přes celou šířku).
+
+- šablona: `lib/view-b.php`, upravené texty: `data/content-b.json`
+- náhled na GitHub Pages: `/v2/` (noindex), vygeneruje `php tools/render-b.php --prefix=../ > v2/index.html`
+- **přechod na verzi B v ostrém provozu:** přejmenovat `lib/view-b.php` na `lib/view.php` (původní si nechat jako zálohu) a texty z `data/content-b.json` převzít do `data/content.json` (nebo je jen přepsat v administraci).
+
 ## Odesílání přihlášky (PHP)
 
 Formulář posílá data na `odeslat.php`. Na GitHub Pages ani v náhledu PHP neběží – tam formulář jen ukáže potvrzení.
