@@ -153,8 +153,8 @@ h3{font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 .hero{position:relative;background:var(--paper)}
 .hero .grid{min-height:min(calc(100svh - 76px),860px);align-items:center}
 .hero .txt{grid-column:1/7;padding:72px 0 88px}
-.pills{display:flex;flex-direction:column;align-items:flex-start;gap:.16em;font-size:clamp(46px,6.2vw,96px);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.005em;color:var(--ink);margin-bottom:36px}
-.pills span{border:.04em solid currentColor;border-radius:999px;padding:.08em .42em .12em}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:.16em;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.005em;color:var(--ink);margin-bottom:36px}
+.pills span{border:.045em solid currentColor;border-radius:999px;padding:.08em .42em .12em;white-space:nowrap}
 .pills span:nth-child(2){margin-left:.7em}
 .pills span:nth-child(3){margin-left:.25em}
 .hero .lead{max-width:30em;margin-bottom:36px}
@@ -420,7 +420,7 @@ ul.plain{list-style:none;padding:0}
   .hero .ph img{aspect-ratio:4/3;height:auto;object-position:66% 30%}
   .hero{display:flex;flex-direction:column-reverse}
   .hero .txt{padding:40px 0 56px}
-  .pills{font-size:clamp(40px,12vw,60px);margin-bottom:28px}
+  .pills{font-size:clamp(30px,9.4vw,52px);margin-bottom:28px}
   .hero .acts{flex-direction:column;align-items:stretch}.hero .acts .btn{width:100%}.hero .acts .tlink{align-self:flex-start}
 
   .facts .f{padding:24px 0 28px}
