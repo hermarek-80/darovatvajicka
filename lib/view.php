@@ -6,7 +6,7 @@ if (!defined('ICONS_DEFINED')) { define('ICONS_DEFINED', 1);
 define('ICONS', [
   'srdce' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 36s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 35 19c0 9.5-13 17-13 17Z"/></svg>',
   'plus' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="22" r="13"/><path d="M22 15v14M15 22h14"/></svg>',
-  'dna' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 8c0 7 14 7 14 14s-14 7-14 14M29 8c0 7-14 7-14 14s14 7 14 14M16 11h12M18.5 19h7M15.5 22h13M18.5 25h7M16 33h12"/></svg>',
+  'dna' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 8c0 7 14 7 14 14s-14 7-14 14M29 8c0 7-14 7-14 14s14 7 14 14"/></svg>',
   'zamek' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="17" width="26" height="19" rx="5"/><path d="M15 17v-4a7 7 0 0 1 14 0v4"/></svg>',
   'penize' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="13" width="30" height="20" rx="5"/><circle cx="22" cy="23" r="4"/></svg>',
   'hvezda' => '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 8 4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L22 29.6l-8.4 4.5 1.6-9.4-6.9-6.7 9.5-1.4Z"/></svg>',
