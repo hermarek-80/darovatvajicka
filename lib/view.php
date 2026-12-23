@@ -204,7 +204,7 @@ body.menu-open{overflow:hidden}}
 </style>
 <section class="why" id="proc">
   <div class="wrap">
-    <figure><img loading="lazy" decoding="async" src="assets/img/feet.webp" alt="Ručka miminka svírá prst maminky"><figcaption><?= t($c['why']['caption']) ?></figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/feet.webp" alt="Dlaně rodičů tvoří srdce kolem nožiček miminka"><figcaption><?= t($c['why']['caption']) ?></figcaption></figure>
     <div>
       <h2><?= t($c['why']['title']) ?></h2>
       <p class="intro"><?= t($c['why']['intro']) ?></p>
