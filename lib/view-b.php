@@ -135,7 +135,8 @@ h3{font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 
 /* navigace */
 .nav{position:sticky;top:0;z-index:50;background:rgba(247,244,239,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.nav.solid{border-bottom-color:var(--rule)}
+.nav.solid{background:rgba(247,244,239,.96);border-bottom-color:var(--rule)}
+.nav.open{background:#F7F4EF;border-bottom-color:var(--rule)}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:76px}
 .nav .logo img{height:44px;width:auto}
 .nav .logo .w{display:none}
