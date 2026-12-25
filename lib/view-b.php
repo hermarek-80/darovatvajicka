@@ -35,7 +35,7 @@ function jsonld(array $c): string {
 <!-- End Google Tag Manager -->
 <?php endif ?>
 
-<link rel="preload" as="image" href="assets/img/hero2-1200.webp" imagesrcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" imagesizes="(max-width:900px) 100vw, 50vw">
+<link rel="preload" as="image" href="assets/img/hero2-1200.webp" imagesrcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" imagesizes="100vw">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fav-medium.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fav-regular.woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,23 +149,33 @@ h3{font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
 .burger span+span{margin-top:7px}
 .scrim{display:none}
 
-/* úvod */
-.hero{position:relative;background:var(--paper)}
-.hero .grid{min-height:min(calc(100svh - 76px),860px);align-items:center}
-.hero .txt{grid-column:1/7;padding:72px 0 88px}
-.pills{display:flex;flex-direction:column;align-items:flex-start;gap:.16em;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:500;text-transform:uppercase;letter-spacing:.005em;color:var(--ink);margin-bottom:36px}
-.pills span{border:.045em solid currentColor;border-radius:999px;padding:.08em .42em .12em;white-space:nowrap}
-.pills span:nth-child(2){margin-left:.7em}
-.pills span:nth-child(3){margin-left:.25em}
-.hero .lead{max-width:30em;margin-bottom:36px}
-.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.hero .ph{position:absolute;top:0;bottom:0;right:0;width:calc(50% - var(--gap) / 2 + 0px)}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:64% 30%}
-@media(min-width:1381px){.hero .ph{width:calc(50vw - 640px + 640px - var(--gap)/2)}}
+/* úvod – stejný jako ve verzi A */
+.hero{position:relative;min-height:min(calc(100svh - 76px),860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3a2a23}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 0%}
+@media(min-width:1700px){.hero img.bg{object-position:62% 16%}}
+@media(min-width:2200px){.hero img.bg{object-position:60% 22%}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(52,34,27,.86) 0%,rgba(52,34,27,.7) 30%,rgba(52,34,27,.35) 55%,rgba(52,34,27,0) 75%),linear-gradient(0deg,rgba(52,34,27,.5),rgba(52,34,27,0) 40%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:72px}
+.pills{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 28px;font-size:clamp(30px,5vw,64px);font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1;color:#fff}
+.pills span{display:inline-block;border:3px solid #fff;border-radius:999px;padding:.16em .55em .2em;opacity:0;transform:translateY(14px);animation:pin .7s cubic-bezier(.2,.7,.2,1) forwards;white-space:nowrap;max-width:100%}
+.pills span:nth-child(2){margin-left:1.4em;animation-delay:.15s}
+.pills span:nth-child(3){margin-left:.6em;animation-delay:.3s}
+@keyframes pin{to{opacity:1;transform:none}}
+.hero .lead{max-width:520px;font-size:clamp(17px,1.6vw,20px);margin-bottom:32px;color:#fff;opacity:.95;text-shadow:0 1px 12px rgba(40,25,20,.45)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px}
+.hero .btn{border-radius:999px;min-height:52px;padding:0 28px;font-size:17px;border-width:2px}
+.hero .btn.cta{background:#EC4F4F}
+.hero .btn.cta:hover{background:#D94444}
+.hero .btn.line{color:#fff;border-color:#fff}
+.hero .btn.line:hover{background:#fff;color:var(--ink)}
+.chip{position:absolute;right:var(--pad);bottom:72px;z-index:2;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:28px;padding:20px 26px;max-width:300px}
+.chip b{display:block;font-size:34px;font-weight:500;line-height:1.05;color:#fff}
+.chip small{font-size:14px;opacity:.9}
+@media(prefers-reduced-motion:reduce){.pills span{opacity:1!important;transform:none!important;animation:none!important}}
 
 /* čísla */
 .facts{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
 .facts .f{padding:36px 0 40px}
 .facts b{display:block;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px;white-space:nowrap}
 .facts span{display:block;font-size:15px;line-height:1.4;color:var(--muted);max-width:16em}
@@ -388,7 +398,6 @@ ul.plain{list-style:none;padding:0}
 /* ===== tablet ===== */
 @media(max-width:1080px){
   .nav ul{gap:20px}.nav ul a{font-size:14px}
-  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tester{grid-template-columns:1fr 1fr}.tester .intro{grid-column:1/-1}.tester .note{grid-column:1/-1;margin-top:0}
   .story .txt{grid-column:8/13}
 }
@@ -415,14 +424,13 @@ ul.plain{list-style:none;padding:0}
   body.menu-open{overflow:hidden}
 
   .grid{display:block}
-  .hero .grid{min-height:0}
-  .hero .ph{position:relative;width:auto;height:auto;margin:0 calc(-1 * var(--pad))}
-  .hero .ph img{aspect-ratio:4/3;height:auto;object-position:66% 30%}
-  .hero{display:flex;flex-direction:column-reverse}
-  .hero .txt{padding:40px 0 56px}
-  .pills{font-size:clamp(30px,9.4vw,52px);margin-bottom:28px}
-  .hero .acts{flex-direction:column;align-items:stretch}.hero .acts .btn{width:100%}.hero .acts .tlink{align-self:flex-start}
-
+  .hero{display:block;min-height:0}
+  .hero img.bg{height:min(112vw,480px);bottom:auto;object-position:60% 0%}
+  .hero::before{background:linear-gradient(180deg,rgba(52,34,27,.15) 0,rgba(52,34,27,0) 30%,rgba(52,34,27,0) calc(min(112vw,480px)*.5),rgba(58,42,35,.85) calc(min(112vw,480px)*.82),#3a2a23 min(112vw,480px))}
+  .hero .wrap{padding-top:calc(min(112vw,480px)*.6);padding-bottom:56px}
+  .pills span:nth-child(2){margin-left:.6em}
+  .pills span:nth-child(3){margin-left:.2em}
+  .chip{position:static;margin-top:28px;max-width:none;display:inline-block}
   .facts .f{padding:24px 0 28px}
   .facts b{font-size:clamp(26px,8vw,34px);white-space:normal}
   .why .list,.can .conds{margin-top:40px}
@@ -503,17 +511,16 @@ html:has(body.menu-open){overflow:hidden}
 
 <main>
 <section class="hero" id="top">
-  <div class="wrap grid">
-    <div class="txt">
-      <h1 class="pills" aria-label="<?= e(trim($c['hero']['pill1'] . ' ' . $c['hero']['pill2'] . ' ' . $c['hero']['pill3'])) ?>"><?php foreach (['pill1', 'pill2', 'pill3'] as $k) if (trim($c['hero'][$k]) !== '') echo '<span>' . t($c['hero'][$k]) . '</span> '; ?></h1>
-      <p class="lead"><?= t($c['hero']['lead']) ?></p>
-      <div class="acts">
-        <a href="#prihlaska" class="btn cta"><?= t($c['hero']['cta1']) ?></a>
-        <a href="#podminky" class="tlink"><?= t($c['hero']['cta2']) ?></a>
-      </div>
+  <img class="bg" src="assets/img/hero2-1200.webp" srcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" sizes="100vw" width="1200" height="800" fetchpriority="high" alt="Žena v hořčicovém svetru se v podzimním parku tiskne ke stromu">
+  <div class="wrap">
+    <h1 class="pills" aria-label="<?= e(trim($c['hero']['pill1'] . ' ' . $c['hero']['pill2'] . ' ' . $c['hero']['pill3'])) ?>"><?php foreach (['pill1', 'pill2', 'pill3'] as $k) if (trim($c['hero'][$k]) !== '') echo '<span>' . t($c['hero'][$k]) . '</span> '; ?></h1>
+    <p class="lead"><?= t($c['hero']['lead']) ?></p>
+    <div class="acts">
+      <a href="#prihlaska" class="btn cta"><?= t($c['hero']['cta1']) ?></a>
+      <a href="#podminky" class="btn line"><?= t($c['hero']['cta2']) ?></a>
     </div>
+    <div class="chip"><b><?= t($c['hero']['chip_big']) ?></b><small><?= t($c['hero']['chip_small']) ?></small></div>
   </div>
-  <div class="ph"><img src="assets/img/hero2-1200.webp" srcset="assets/img/hero2-m.webp 900w, assets/img/hero2-1200.webp 1200w, assets/img/hero2-2000.webp 2000w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="800" fetchpriority="high" alt="Žena v hořčicovém svetru se v podzimním parku tiskne ke stromu"></div>
 </section>
 
 <section class="facts" aria-label="Klinika v číslech">
@@ -521,7 +528,6 @@ html:has(body.menu-open){overflow:hidden}
 <?php foreach ($c['facts'] as $f): ?>
     <div class="f"><b data-to="<?= (int)$f['num'] ?>" data-suf="<?= e($f['suf']) ?>"><?= fmt_num((int)$f['num']) . e($f['suf']) ?></b><span><?= t($f['label']) ?></span></div>
 <?php endforeach ?>
-    <div class="f"><b><?= t($c['hero']['chip_big']) ?></b><span><?= t($c['hero']['chip_small']) ?></span></div>
   </div>
 </section>
 
